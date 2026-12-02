@@ -414,7 +414,40 @@ body.amoled{--panel:#000;--panel2:#08080b;--line:#15151b}
 .qzr{text-align:center;margin:14px 0 4px}.qzr b{display:block;font-size:64px;color:hsl(var(--h,260) 90% 72%)}.qzr span{opacity:.6}
 @media(max-width:560px){.qzo{grid-template-columns:1fr}}
 </style>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000000"><link rel="icon" href="icon.svg" type="image/svg+xml"></head>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000000"><link rel="icon" href="icon.svg" type="image/svg+xml"><style>
+/* ===== v8: меню над плитками, панель модератора, отзывы, объявления, эффекты ===== */
+.hero{position:relative;z-index:30}
+#liveBn{position:relative;z-index:31;display:flex;flex-direction:column;gap:8px;padding:0 24px 4px}#liveBn:empty{display:none}
+.lbn{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border-radius:16px;background:rgba(12,12,18,.94);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 14px 40px rgba(0,0,0,.55);animation:lbIn .55s cubic-bezier(.2,.9,.3,1.2)}
+.lbn i{font-style:normal;font-size:20px}.lbn span{flex:1;word-break:break-word}
+.lbn.event{border-color:hsl(300 80% 60%/.6);box-shadow:0 0 34px hsl(300 80% 55%/.28)}.lbn.warn{border-color:#ffcf6b99}
+.lbn button{color:var(--dim);padding:4px 8px;font-size:15px}.lbn button:hover{color:var(--text)}
+@keyframes lbIn{from{opacity:0;transform:translateY(-18px) scale(.96)}}
+#liveFx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
+#liveDisco{position:fixed;inset:0;pointer-events:none;z-index:89;opacity:0;mix-blend-mode:screen;transition:opacity .7s;background:conic-gradient(from 0deg at 50% 115%,#ff2d9a55,#00e5ff55,#ffe60055,#ff2d9a55,#00e5ff55,#ffe60055,#ff2d9a55);animation:disco 2.4s linear infinite}
+#liveDisco.on{opacity:.85}
+@keyframes disco{to{filter:hue-rotate(360deg)}}
+#mpM .mc,#fbM .mc{max-height:92vh;overflow:auto}
+.mptabs{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}
+.mptabs button,.fbt button{padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.07);transition:background .2s}
+.mptabs button:hover,.fbt button:hover{background:rgba(255,255,255,.14)}
+.mptabs button.on{background:var(--text);color:#000}.fbt{display:flex;gap:6px;flex-wrap:wrap}.fbt button.on{background:var(--a);color:#000}
+.mptabs em{font-style:normal;color:var(--b)}.mptabs .on em{color:#c0306e}
+.mps{display:none}.mps.on{display:block;animation:mcIn .25s}
+.mpl{display:block;color:var(--dim);font-size:13px;margin:14px 0 6px}
+.mpg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.act{padding:14px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);text-align:left;transition:border-color .2s,transform .2s}
+.act:hover{border-color:var(--a);transform:translateY(-2px)}.act:active{transform:none}
+.act b{display:block;font-size:15px;margin-bottom:2px}.act small{color:var(--dim);font-size:12px}
+.mc select{background:#111116;border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--text);font:14px var(--ui)}
+.fbr{display:flex;gap:10px;align-items:flex-start;padding:12px 4px;border-bottom:1px solid var(--line)}.fbr.done{opacity:.45}
+.fbi{font-size:20px;flex:none}.fbc{flex:1;min-width:0}.fbc p{margin:4px 0 0;word-break:break-word;white-space:pre-wrap}.fbc small{color:var(--dim)}
+.fbr button{color:var(--dim);padding:4px 8px}.fbr button:hover{color:var(--text)}
+#mp-fb .pill.on{background:var(--text);color:#000}
+#fbM details{background:var(--panel2);border-radius:12px;padding:10px 14px;margin:6px 0;color:var(--dim);font-size:14px}
+#fbM summary{cursor:pointer;color:var(--text)}
+</style>
+</head>
 <body>
 <div class="app" id="app">
  <aside class="panel lib">
@@ -1254,6 +1287,155 @@ $("pyB").onclick=async()=>{if(room)return partyStop();if(!me||!db)return toast("
   roomUn=ref.onSnapshot(sn=>{if(isHost)return;if(!sn.exists){toast("Комната закрыта");partyStop();return}const d=sn.data(),i=tracks.findIndex(t=>t.id===d.track);if(i<0)return;if(cur!==i)load(i,false);const est=d.pos+(d.playing?(Date.now()-d.ts)/1000:0);if(isFinite(est)&&Math.abs(audio.currentTime-est)>1.5)audio.currentTime=est;if(d.playing&&audio.paused)start();if(!d.playing&&!audio.paused)audio.pause()},()=>{toast("Не удалось подключиться");partyStop()})}
  catch(e){toast("Не удалось: нужны обновлённые правила Firestore");room=null;isHost=false}pyL()};
 render();
+</script>
+<script>
+/* ===== v8: панель модератора, объявления, эффекты для всех, окно отзывов ===== */
+(()=>{
+const g=id=>document.getElementById(id),LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+const rm=matchMedia("(prefers-reduced-motion:reduce)").matches,rnd=(a,b)=>a+Math.random()*(b-a);
+const TY={idea:"💡 Добавить",rem:"🗑 Убрать",bug:"🐞 Ошибка",oth:"💬 Другое"};
+document.body.insertAdjacentHTML("beforeend",`<div id="liveDisco"></div><canvas id="liveFx"></canvas>
+<div class="modal" id="fbM" hidden><div class="mc" style="width:min(560px,94vw)">
+<h3>💬 Помощь и отзывы</h3><p class="mh">Расскажи, что добавить, что убрать или что сломалось. Мы читаем всё.</p>
+<div class="fbt" id="fbT"><button class="on" data-ty="idea">💡 Добавить</button><button data-ty="rem">🗑 Убрать</button><button data-ty="bug">🐞 Ошибка</button><button data-ty="oth">💬 Другое</button></div>
+<label style="margin-top:12px">Твой отзыв<textarea id="fbX" rows="5" maxlength="500" placeholder="Например: хочу таймер сна и больше эффектов…"></textarea></label>
+<div class="mh" style="margin:0 0 6px;text-align:right"><span id="fbN">0</span>/500</div><div class="err" id="fbE"></div>
+<div class="mb"><button class="pill sm" data-close>Закрыть</button><button class="pill" id="fbS">Отправить</button></div>
+<h3 style="font-size:18px;margin:18px 0 6px">Быстрая помощь</h3>
+<details><summary>Как выложить свою песню?</summary>Войди в аккаунт, открой ⚙ и нажми «Выложить песню». Автор и название обязательны, файл до 10 МБ. Сначала песню проверит модератор.</details>
+<details><summary>Как включить текст песни?</summary>Нажми «Текст песни» в блоке «Сейчас играет». Кнопка «К текущей строке» вернёт к месту, где играет песня.</details>
+<details><summary>Как поделиться песней?</summary>Кнопка «🔗 Ссылка» копирует адрес, по которому песня сразу откроется у друга.</details>
+<details><summary>Клип идёт не вовремя</summary>В полноэкранном режиме внизу есть кнопки сдвига клипа (от −5 с до +5 с). Сдвиг запоминается для каждой песни.</details>
+<details><summary>Горячие клавиши</summary>Пробел — пауза, ←/→ — перемотка, Shift+←/→ — трек, ↑/↓ — громкость, M — без звука, L — в любимые.</details>
+</div></div>
+<div class="modal" id="mpM" hidden><div class="mc" style="width:min(640px,95vw)">
+<h3>🛡 Панель модератора</h3>
+<div class="mptabs" id="mpT"><button class="on" data-t="live">📣 Для всех</button><button data-t="fb">📥 Отзывы <em id="mpFn"></em></button><button data-t="q">📋 Очереди</button></div>
+<div class="mps on" id="mp-live">
+<span class="mpl">Объявление в шапке у всех</span>
+<textarea id="anX" rows="2" maxlength="200" placeholder="Текст для всех пользователей…"></textarea>
+<div class="mb" style="justify-content:flex-start;flex-wrap:wrap;align-items:center">
+<select id="anK"><option value="info">ℹ️ Инфо</option><option value="event">🎉 Ивент</option><option value="warn">⚠️ Важно</option></select>
+<select id="anD"><option value="5">5 минут</option><option value="30">30 минут</option><option value="60" selected>1 час</option><option value="1440">1 день</option><option value="0">Пока не уберу</option></select>
+<button class="pill" id="anGo">Показать всем</button><button class="pill sm" id="anOff">Убрать</button></div>
+<span class="mpl">Запустить у всех, кто сейчас онлайн</span>
+<div class="mpg">
+<button class="act" data-fx="confetti"><b>🎉 Конфетти</b><small>Сыплется на весь экран</small></button>
+<button class="act" data-fx="fireworks"><b>🎆 Салют</b><small>Взрывы по всему экрану</small></button>
+<button class="act" data-fx="hearts"><b>💖 Сердечки</b><small>Тёплое «спасибо»</small></button>
+<button class="act" data-fx="disco"><b>🪩 Дискотека</b><small>Цветные лучи на 15 секунд</small></button>
+<button class="act" id="hpGo"><b>💬 Окно помощи</b><small>Откроется у всех для отзывов</small></button>
+<button class="act" id="sdGo"><b>⭐ Песня дня</b><small>Текущий трек в шапке у всех</small></button></div>
+<div class="mb" style="justify-content:flex-start"><button class="pill sm" id="sdOff">Снять песню дня</button></div>
+<div class="mh" id="mpSt" style="margin-top:8px"></div></div>
+<div class="mps" id="mp-fb"><div class="mb" style="justify-content:flex-start"><button class="pill sm" data-ff="new">Новые</button><button class="pill sm" data-ff="all">Все</button><button class="pill sm" id="fbRef">⟳ Обновить</button></div><div id="fbL"></div></div>
+<div class="mps" id="mp-q"><div class="mpg"><button class="act" id="mqM"><b>🎵 Заявки на песни</b><small id="mqN"></small></button><button class="act" id="mqR"><b>🚩 Жалобы</b><small>Открыть список</small></button></div></div>
+<div class="mb"><button class="pill" data-close>Закрыть</button></div></div></div>`);
+
+document.querySelector("#main .top").insertAdjacentHTML("afterend",'<div id="liveBn"></div>');
+/* --- эффекты на весь экран --- */
+const fxc=g("liveFx"),fg=fxc.getContext("2d");let P=[],raf=0;
+const sz=()=>{const d=Math.min(devicePixelRatio||1,2);fxc.width=innerWidth*d;fxc.height=innerHeight*d;fg.setTransform(d,0,0,d,0,0)};sz();addEventListener("resize",sz);
+const COL=["#ff5fa2","#8b7bff","#6be3a4","#ffd166","#4cc9f0","#ffffff"];
+function loop(){
+ fg.clearRect(0,0,innerWidth,innerHeight);
+ P=P.filter(p=>p.l>0&&p.y<innerHeight+40&&p.y>-60);
+ for(const p of P){
+  if(p.k==="c"){p.x+=p.vx+Math.sin(p.y/40);p.y+=p.vy;p.r+=p.vr;fg.save();fg.translate(p.x,p.y);fg.rotate(p.r);fg.fillStyle=p.c;fg.fillRect(-p.w/2,-p.h/2,p.w,p.h);fg.restore()}
+  else if(p.k==="s"){p.vy+=.06;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.l-=.011;fg.globalAlpha=Math.max(0,p.l);fg.fillStyle=p.c;fg.beginPath();fg.arc(p.x,p.y,2,0,6.283);fg.fill();fg.globalAlpha=1}
+  else{p.y+=p.vy;p.x+=Math.sin(p.y/30)*.8;p.l-=.003;fg.globalAlpha=Math.max(0,Math.min(1,p.l*2));fg.font=p.s+"px serif";fg.fillText("💖",p.x,p.y);fg.globalAlpha=1}
+ }
+ raf=P.length?requestAnimationFrame(loop):0;if(!raf)fg.clearRect(0,0,innerWidth,innerHeight);
+}
+const add=a=>{P.push(...a);if(P.length>500)P=P.slice(-500);if(!raf)raf=requestAnimationFrame(loop)};
+const wave=(n,fn,gap)=>{for(let i=0;i<n;i++)setTimeout(()=>add(fn(i)),i*gap)};
+function runFx(t){
+ const W=innerWidth,H=innerHeight,N={confetti:"🎉 Модератор запустил конфетти",fireworks:"🎆 Салют!",hearts:"💖 Спасибо, что вы с нами",disco:"🪩 Дискотека!"};
+ toast(N[t]||"✨");if(rm)return;
+ if(t==="confetti")wave(8,()=>Array.from({length:45},()=>({k:"c",x:rnd(0,W),y:-20,vx:rnd(-1.5,1.5),vy:rnd(2,5),w:rnd(6,11),h:rnd(4,8),r:rnd(0,6),vr:rnd(-.2,.2),c:COL[Math.random()*6|0],l:1})),220);
+ else if(t==="fireworks")wave(6,()=>{const x=rnd(W*.15,W*.85),y=rnd(H*.12,H*.5),c=COL[Math.random()*6|0];return Array.from({length:70},(_,i)=>{const a=i/70*6.283,s=rnd(2,6);return{k:"s",x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,c,l:1}})},420);
+ else if(t==="hearts")wave(6,()=>Array.from({length:9},()=>({k:"h",x:rnd(0,W),y:H+20,vy:-rnd(1.6,3.6),s:rnd(18,36),l:1})),420);
+ else if(t==="disco"){const d=g("liveDisco");d.classList.add("on");setTimeout(()=>d.classList.remove("on"),15000)}
+}
+
+/* --- объявления и песня дня --- */
+let LV=null;
+function banners(d){
+ const a=d.ann,f=d.featured;let h="";
+ if(a&&a.text&&(!a.until||a.until>Date.now())&&LS("axioma-annx")!==a.id)h+='<div class="lbn '+esc(a.kind||"info")+'"><i>'+({info:"ℹ️",event:"🎉",warn:"⚠️"}[a.kind]||"ℹ️")+'</i><span>'+esc(a.text)+'</span><button data-bnx="'+esc(a.id)+'" title="Скрыть">✕</button></div>';
+ if(f&&f.id&&LS("axioma-fdx")!==f.id)h+='<div class="lbn"><i>⭐</i><span>Песня дня: <b>'+esc(f.title||"")+'</b>'+(f.artist?" · "+esc(f.artist):"")+'</span><button data-bnp="'+esc(f.id)+'" title="Включить">▶</button><button data-bnxf="'+esc(f.id)+'" title="Скрыть">✕</button></div>';
+ g("liveBn").innerHTML=h;
+}
+function mpStatus(){
+ const d=LV||{},a=d.ann&&d.ann.text&&(!d.ann.until||d.ann.until>Date.now());
+ g("mpSt").textContent=(a?"Сейчас в шапке: «"+d.ann.text+"». ":"Объявления нет. ")+(d.featured&&d.featured.title?"Песня дня: "+d.featured.title+".":"Песни дня нет.");
+}
+const fresh=(o,ms)=>o&&o.ts&&Date.now()-o.ts<ms;
+if(typeof db!=="undefined"&&db){
+ db.collection("live").doc("main").onSnapshot(s=>{
+  const d=s.exists?s.data():{};LV=d;banners(d);mpStatus();
+  if(d.fx&&d.fx.id&&LS("axioma-fx")!==d.fx.id&&fresh(d.fx,45000)){LS("axioma-fx",d.fx.id);runFx(d.fx.type)}
+  if(d.help&&d.help.id&&LS("axioma-help")!==d.help.id&&fresh(d.help,15*60000)){LS("axioma-help",d.help.id);openFb()}
+ },()=>{});
+ setInterval(()=>LV&&banners(LV),30000);
+}
+async function push(patch,msg){if(!isMod)return;try{await db.collection("live").doc("main").set(patch,{merge:true});toast(msg)}catch(e){err(e)}}
+
+/* --- окно отзывов --- */
+let fbT="idea";
+function openFb(){g("fbE").textContent=me?"":"Чтобы отправить отзыв, войди в аккаунт";g("fbM").hidden=false}
+g("fbX").oninput=()=>g("fbN").textContent=g("fbX").value.length;
+g("fbS").onclick=async()=>{
+ if(!me){toast("Войди, чтобы отправить отзыв");if(typeof showWelcome==="function")showWelcome();return}
+ const x=g("fbX").value.trim();if(x.length<3)return g("fbE").textContent="Напиши хотя бы пару слов";
+ if(!meName)return g("fbE").textContent="Не найден профиль, выйди и войди заново";
+ g("fbS").disabled=true;g("fbE").textContent="";
+ try{await db.collection("feedback").add({uid:me.uid,name:meName,type:fbT,text:x.slice(0,500),createdAt:ts(),done:false});g("fbX").value="";g("fbN").textContent=0;g("fbM").hidden=true;toast("Спасибо! Отзыв отправлен 💜")}
+ catch(e){g("fbE").textContent="Не удалось отправить: "+(e.code||e.message)}
+ g("fbS").disabled=false;
+};
+
+/* --- панель модератора --- */
+let FB=[],fbF="new";
+const ago=t=>{const m=t&&t.toMillis?t.toMillis():Date.now(),s=(Date.now()-m)/1000;return s<60?"только что":s<3600?(s/60|0)+" мин назад":s<86400?(s/3600|0)+" ч назад":new Date(m).toLocaleDateString("ru")};
+function paintFb(){
+ const L=FB.filter(x=>fbF==="all"||!x.done),n=FB.filter(x=>!x.done).length;g("mpFn").textContent=n||"";
+ Array.from(document.querySelectorAll("[data-ff]")).forEach(b=>b.classList.toggle("on",b.dataset.ff===fbF));
+ g("fbL").innerHTML=L.length?L.map(x=>'<div class="fbr'+(x.done?" done":"")+'"><div class="fbi">'+(TY[x.type]||"💬").split(" ")[0]+'</div><div class="fbc"><b>'+esc(x.name||"?")+'</b> <small>'+esc((TY[x.type]||"").slice(2).trim())+' · '+ago(x.createdAt)+'</small><p>'+esc(x.text||"")+'</p></div><button data-fbd="'+x.id+'" title="'+(x.done?"Вернуть в новые":"Прочитано")+'">'+(x.done?"↩":"✓")+'</button><button data-fbx="'+x.id+'" title="Удалить">✕</button></div>').join(""):'<p class="kz">Здесь пока пусто</p>';
+}
+async function loadFb(){
+ if(!isMod)return;g("fbL").innerHTML='<p class="kz">Загрузка…</p>';
+ try{const s=await db.collection("feedback").orderBy("createdAt","desc").limit(150).get();FB=s.docs.map(d=>Object.assign({id:d.id},d.data()));paintFb()}
+ catch(e){g("fbL").innerHTML='<p class="kz">Не удалось загрузить: '+esc(e.code||e.message)+'</p>'}
+}
+function openMp(){if(!isMod)return;g("mpM").hidden=false;mpStatus();g("mqN").textContent="В очереди: "+(g("modN").textContent||0);loadFb()}
+g("setBtn").insertAdjacentHTML("beforebegin",'<button class="pill sm" id="mpBtn" hidden>🛡 Панель</button>');
+g("stApp").insertAdjacentHTML("afterbegin",'<button class="pill sm" id="mpB2" hidden>🛡 Панель модератора</button><button class="pill sm" id="hlpB">💬 Помощь и отзывы</button>');
+g("mpBtn").onclick=openMp;g("mpB2").onclick=()=>{g("stM").hidden=true;openMp()};
+g("hlpB").onclick=()=>{g("stM").hidden=true;openFb()};
+g("setBtn").addEventListener("click",()=>{g("mpB2").hidden=!isMod});
+const _ui=ui;ui=function(){_ui();g("mpBtn").hidden=!isMod};
+g("anGo").onclick=()=>{const t=g("anX").value.trim();if(!t)return toast("Напиши текст объявления");const m=+g("anD").value;push({ann:{id:String(Date.now()),text:t,kind:g("anK").value,until:m?Date.now()+m*60000:0}},"Объявление показано всем")};
+g("anOff").onclick=()=>push({ann:null},"Объявление убрано");
+g("hpGo").onclick=()=>push({help:{id:String(Date.now()),ts:Date.now()}},"Окно помощи открыто у всех");
+g("sdGo").onclick=()=>{const t=tracks[cur];if(!t||t.src!=="net"||t.status!=="approved")return toast("Включи выложенную песню, чтобы сделать её песней дня");push({featured:{id:t.id,title:t.name,artist:t.artist||""}},"Песня дня: "+t.name)};
+g("sdOff").onclick=()=>push({featured:null},"Песня дня снята");
+g("mqM").onclick=()=>{g("mpM").hidden=true;if(typeof setFilter==="function")setFilter("mod")};
+g("mqR").onclick=()=>{g("mpM").hidden=true;g("rpB").click()};
+g("fbRef").onclick=loadFb;
+document.addEventListener("click",async e=>{
+ let b;
+ if(b=e.target.closest("[data-ty]")){fbT=b.dataset.ty;document.querySelectorAll("#fbT button").forEach(x=>x.classList.toggle("on",x===b))}
+ if(b=e.target.closest("#mpT [data-t]")){document.querySelectorAll("#mpT button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".mps").forEach(x=>x.classList.toggle("on",x.id==="mp-"+b.dataset.t));if(b.dataset.t==="fb")loadFb()}
+ if(b=e.target.closest("[data-fx]")){const t=b.dataset.fx;push({fx:{id:String(Date.now()),type:t,ts:Date.now()}},"Запущено у всех")}
+ if(b=e.target.closest("[data-ff]")){fbF=b.dataset.ff;paintFb()}
+ if(b=e.target.closest("[data-fbd]")){const x=FB.find(z=>z.id===b.dataset.fbd);if(x)try{await db.collection("feedback").doc(x.id).update({done:!x.done});x.done=!x.done;paintFb()}catch(er){err(er)}}
+ if(b=e.target.closest("[data-fbx]")){try{await db.collection("feedback").doc(b.dataset.fbx).delete();FB=FB.filter(z=>z.id!==b.dataset.fbx);paintFb()}catch(er){err(er)}}
+ if(b=e.target.closest("[data-bnx]")){LS("axioma-annx",b.dataset.bnx);banners(LV||{})}
+ if(b=e.target.closest("[data-bnxf]")){LS("axioma-fdx",b.dataset.bnxf);banners(LV||{})}
+ if(b=e.target.closest("[data-bnp]")){const i=tracks.findIndex(t=>t.id===b.dataset.bnp);if(i>=0)load(i,true);else toast("Песня ещё загружается, попробуй через секунду")}
+});
+})();
 </script>
 </body>
 </html>
