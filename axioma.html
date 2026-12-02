@@ -372,25 +372,7 @@ body.amoled{--panel:#000;--panel2:#08080b;--line:#15151b}
 #fsCb{position:absolute;bottom:22px;left:50%;translate:-50% 0;z-index:5;display:none;padding:10px 22px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);font-weight:700;transition:background .2s}
 #fsCb:hover{background:rgba(255,255,255,.28)}
 </style>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000000"><link rel="icon" href="icon.svg" type="image/svg+xml"><style>
-/* ===== Зимняя тема ===== */
-#snowCv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:25;display:none}
-body.winter #snowCv{display:block}
-body.winter{--a:#8fd0ff}
-.chip,.tabs button{position:relative}
-body.winter .chip::before,body.winter .tabs button::before{content:"";position:absolute;left:5px;right:5px;top:-6px;height:10px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 12' preserveAspectRatio='none'%3E%3Cpath d='M0 12C3 6 8 3 15 5 20 0 30 0 36 4 44 1 54 1 60 5 68 2 80 3 85 6 92 4 98 7 100 12Z' fill='%23f4f8ff'/%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
-body.winter .bar::after{content:"";position:absolute;left:0;right:0;top:-1px;height:16px;pointer-events:none;z-index:3;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='16' viewBox='0 0 180 16'%3E%3Cpath d='M0 9C15 3 30 3 45 8 60 12 70 2 95 4 115 6 125 12 145 8 160 4 172 6 180 9V16H0Z' fill='%23f4f8ff'/%3E%3C/svg%3E") 0 0/180px 16px repeat-x,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='13' viewBox='0 0 130 13'%3E%3Cpath d='M0 8C12 2 28 3 40 7 55 11 70 3 88 4 104 5 116 9 130 8V13H0Z' fill='%23c9dcf3'/%3E%3C/svg%3E") 60px 3px/130px 13px repeat-x}
-body.winter::after{content:"";position:fixed;left:0;right:0;bottom:0;height:12px;z-index:24;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='12' viewBox='0 0 220 12'%3E%3Cpath d='M0 6C20 1 40 2 60 5 80 8 95 1 120 3 145 5 160 9 185 5 200 2 212 4 220 6V12H0Z' fill='%23f4f8ff'/%3E%3C/svg%3E") 0 0/220px 12px repeat-x}
-body.sgrab,body.sgrab *{cursor:grab!important}
-body.sgrabbing,body.sgrabbing *{cursor:grabbing!important}
-#smBar{position:fixed;right:170px;bottom:calc(var(--barh) + 12px);z-index:26;display:none;gap:6px;opacity:.5;transition:opacity .25s}
-body.winter #smBar{display:flex}#smBar:hover{opacity:1}
-#smBar button{background:rgba(10,10,14,.9);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:6px 12px;font-size:12px;cursor:pointer;white-space:nowrap}
-#smBar button:hover{background:#1c1c24}
-:root{--barh:88px}
-@media(max-width:900px){:root{--barh:116px}#smBar{right:110px}}
-</style>
-</head>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000000"><link rel="icon" href="icon.svg" type="image/svg+xml"></head>
 <body>
 <div class="app" id="app">
  <aside class="panel lib">
@@ -450,7 +432,7 @@ body.winter #smBar{display:flex}#smBar:hover{opacity:1}
 </div>
 <div class="modal" id="stM" hidden><div class="mc"><div class="sh"><div class="av" id="stAv"></div><div><h3 id="stName">Гость</h3><div class="mh" id="stSub" style="margin:0"></div></div></div>
 <div class="sg"><small>Аккаунт</small><button class="pill sm" id="prBtn">👤 Редактировать профиль</button><button class="pill sm" id="upBtn">🎵 Выложить песню</button><button class="pill sm" id="uidB">🔑 Скопировать мой UID</button></div>
-<div class="sg"><small>Вид и звук</small><button class="pill sm" id="wtB"></button><button class="pill sm" id="cvB"></button><button class="pill sm" id="fdB"></button><button class="pill sm" id="amB"></button><button class="pill sm" id="curBtn"></button><button class="pill sm" id="clkBtn"></button><div class="pal" id="thP" style="grid-template-columns:repeat(10,1fr);margin:8px 0 0"></div></div>
+<div class="sg"><small>Вид и звук</small><button class="pill sm" id="cvB"></button><button class="pill sm" id="fdB"></button><button class="pill sm" id="amB"></button><button class="pill sm" id="curBtn"></button><button class="pill sm" id="clkBtn"></button><div class="pal" id="thP" style="grid-template-columns:repeat(10,1fr);margin:8px 0 0"></div></div>
 <div class="sg"><small>Музыка</small><button class="pill sm" id="sqB"></button><button class="pill sm" id="pyB"></button><button class="pill sm" id="hkB">⌨ Горячие клавиши</button></div>
 <div class="sg"><small>Данные</small><button class="pill sm" id="exB">📤 Экспорт плейлистов</button><button class="pill sm" id="imB">📥 Импорт плейлистов</button><input type="file" id="imF" accept="application/json" hidden><button class="pill sm" id="rpB" hidden>🚩 Жалобы (модератор)</button><button class="pill sm" id="inB" hidden>📲 Установить приложение</button></div>
 <div class="sg" id="stApp"><small>Приложение</small><button class="pill sm" id="outBtn">Войти</button></div>
@@ -459,7 +441,7 @@ body.winter #smBar{display:flex}#smBar:hover{opacity:1}
  <h3>Выложить песню</h3><p class="mh">Сначала трек проверит модератор. Когда он его выложит, песню увидят все.</p>
  <label>Автор<input type="text" id="upArtist" maxlength="80"></label>
  <label>Название песни<input type="text" id="upTitle" maxlength="80"></label>
- <label>Файл песни (mp3, до 10 МБ)<input type="file" id="upFile" accept="audio/*"></label>
+ <label>Файл песни (mp3, до 6 МБ)<input type="file" id="upFile" accept="audio/*"></label>
  <label>Обложка (по желанию)<input type="file" id="upCover" accept="image/*"></label>
  <label>Текст песни (по желанию)<textarea id="upLy" rows="6" maxlength="12000"></textarea>
 <div style="margin:10px 0 4px">Цвет песни (меняет интерфейс и палочки)</div><div class="pal" id="upPal"></div><input type="hidden" id="upC" value="260"><input type="text" id="upClip" placeholder="🎬 Ссылка на клип YouTube (необязательно)" style="width:100%;box-sizing:border-box;margin:6px 0"></label>
@@ -482,9 +464,6 @@ body.winter #smBar{display:flex}#smBar:hover{opacity:1}
 <div class="toast" id="toast"></div>
 <div class="drop" id="drop">Отпусти файлы, чтобы добавить</div>
 <input type="file" id="file" accept="audio/*" multiple hidden>
-<canvas id="snowCv"></canvas>
-<div id="smBar"><button id="smA">⛄ Собрать</button><button id="smD">💥 Разобрать</button></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -714,7 +693,7 @@ $("upGo").onclick=async()=>{
  if(!ar||!ti)return er.textContent="Заполни автора и название песни";
  if(!f)return er.textContent="Выбери файл песни";
  if(!f.type.startsWith("audio/")&&!/\.(mp3|wav|ogg|m4a|flac|aac)$/i.test(f.name))return er.textContent="Нужен аудиофайл";
- if(f.size>10*1024*1024)return er.textContent="Файл больше 10 МБ";
+ if(f.size>6*1024*1024)return er.textContent="Файл больше 6 МБ";
  const clip=ytId($("upClip").value);if($("upClip").value.trim()&&!clip)return er.textContent="Не понял ссылку на клип — нужна ссылка с YouTube";
  if(ar.length>80||ti.length>80)return er.textContent="Автор и название — до 80 символов";
  if(ly.length>12000)return er.textContent="Текст песни — до 12 000 символов";
@@ -1156,165 +1135,6 @@ $("pyB").onclick=async()=>{if(room)return partyStop();if(!me||!db)return toast("
   roomUn=ref.onSnapshot(sn=>{if(isHost)return;if(!sn.exists){toast("Комната закрыта");partyStop();return}const d=sn.data(),i=tracks.findIndex(t=>t.id===d.track);if(i<0)return;if(cur!==i)load(i,false);const est=d.pos+(d.playing?(Date.now()-d.ts)/1000:0);if(isFinite(est)&&Math.abs(audio.currentTime-est)>1.5)audio.currentTime=est;if(d.playing&&audio.paused)start();if(!d.playing&&!audio.paused)audio.pause()},()=>{toast("Не удалось подключиться");partyStop()})}
  catch(e){toast("Не удалось: нужны обновлённые правила Firestore");room=null;isHost=false}pyL()};
 render();
-</script>
-<script>
-/* ===== Зимняя тема: снег, сугробы и снеговик с физикой (Matter.js) ===== */
-(()=>{
-const $=id=>document.getElementById(id),B=document.body,cv=$("snowCv"),g=cv.getContext("2d");
-const rm=matchMedia("(prefers-reduced-motion:reduce)").matches,M=window.Matter;
-let on=true,W=innerWidth,H=innerHeight,D=1,raf=0,F=[],Pt=[],gA=H-96,lp=null,drag=null,hov=null,swallow=false,frame=0,acc=0,last=0,asm=[];
-try{on=localStorage.getItem("axioma-winter")!=="0"}catch(e){}
-const rnd=(a,b)=>a+Math.random()*(b-a),cl=(v,a,b)=>Math.max(a,Math.min(b,v)),cs=4;
-
-const meas=()=>{const b=document.querySelector(".bar");gA=b?b.getBoundingClientRect().top:H-96};
-
-/* --- частицы снега (брызги) и снежинки --- */
-const spawn=(x,y,n,vx,vy,sp)=>{if(rm)return;for(let i=0;i<n&&Pt.length<400;i++)Pt.push({x,y,vx:vx+rnd(-sp,sp),vy:vy+rnd(-sp,sp*.3)-rnd(0,sp),r:rnd(1,2.6)})};
-const flake=top=>({x:rnd(0,W),y:top?-10:rnd(0,H),r:rnd(.8,3.1),s:rnd(.5,1.4),p:rnd(0,6.28)});
-
-/* --- снеговик --- */
-let defs=[],P={};
-const ord=["armL","armR","base","mid","head","face","nose","scarf","hat"];
-if(M){
- var {Engine,World,Bodies,Body,Constraint:C,Vector:V,Events}=M;
- var eng=Engine.create({constraintIterations:4,positionIterations:8,velocityIterations:6}),world=eng.world,ground,wl,wr;
- defs=[{k:"base",r:30},{k:"mid",par:"base",off:[0,-46],r:22,w:11,brk:28},{k:"head",par:"mid",off:[0,-35],r:17,w:8,brk:26},
- {k:"face",par:"head",off:[0,-1],rel:0,sz:[30,16],w:9,brk:17},{k:"nose",par:"head",off:[16,3],rel:0,sz:[26,8],w:7,brk:16},
- {k:"scarf",par:"mid",off:[0,-19],rel:0,sz:[42,11],w:15,brk:17},{k:"armL",par:"mid",off:[-30,-9],rel:.55,sz:[36,5],w:11,brk:17},
- {k:"armR",par:"mid",off:[30,-9],rel:-.55,sz:[36,5],w:11,brk:17},{k:"hat",par:"head",off:[0,-25],rel:0,sz:[34,26],w:10,brk:19}];
- defs.forEach(d=>{const o={friction:.9,frictionStatic:1,restitution:d.r?0.12:0.25,density:d.r?0.0012:0.002,collisionFilter:{group:-1}};
-  d.body=d.r?Bodies.circle(-200,0,d.r,o):Bodies.rectangle(-200,0,d.sz[0],d.sz[1],Object.assign({chamfer:{radius:2}},o));
-  d.att=false;d.cons=[];d.grace=0;P[d.k]=d});
- World.add(world,defs.map(d=>d.body));
- Events.on(eng,"collisionStart",ev=>ev.pairs.forEach(pr=>{const b=pr.bodyA.isStatic?pr.bodyB:pr.bodyA;if(b.isStatic)return;const sp=b.speed;
-  if(sp>3.5)spawn(b.position.x,gA+2,Math.min(10,sp|0),0,-1.5,sp*.25)}));
-}
-const slot=d=>{const A=P[d.par].body;return{p:V.add(A.position,V.rotate(V.create(d.off[0],d.off[1]),A.angle)),a:A.angle+(d.rel||0)}};
-const zero=b=>{Body.setVelocity(b,{x:0,y:0});Body.setAngularVelocity(b,0)};
-function weld(d){
- const A=P[d.par].body,Bd=d.body;
- d.cons=[-1,1].map(s=>{const wlp={x:s*d.w,y:0};
-  return C.create({bodyA:A,bodyB:Bd,pointA:V.rotate(V.add(V.create(d.off[0],d.off[1]),V.rotate(wlp,d.rel||0)),A.angle),pointB:V.rotate(wlp,Bd.angle),length:0,stiffness:.55,damping:.12})});
- World.add(world,d.cons);d.att=true;d.grace=frame+45;
-}
-function detach(d){if(!d.att)return;World.remove(world,d.cons);d.cons=[];d.att=false}
-const save=()=>{try{localStorage.setItem("axioma-sm",defs.every(d=>!d.par||d.att)?1:0)}catch(e){}};
-const dev=d=>{const s=slot(d),b=d.body;let da=Math.abs((((b.angle-s.a+Math.PI)%(2*Math.PI))+2*Math.PI)%(2*Math.PI)-Math.PI);return{d:V.magnitude(V.sub(b.position,s.p)),a:da}};
-function snap(d){const s=slot(d);Body.setPosition(d.body,s.p);Body.setAngle(d.body,s.a);zero(d.body);weld(d);spawn(s.p.x,s.p.y,8,0,-1,1.6);save()}
-function resizeWorld(){
- [ground,wl,wr].forEach(b=>b&&World.remove(world,b));const gy=gA+8;
- ground=Bodies.rectangle(W/2,gy+30,W*3,60,{isStatic:true,friction:1});wl=Bodies.rectangle(-30,H/2,60,H*4,{isStatic:true});wr=Bodies.rectangle(W+30,H/2,60,H*4,{isStatic:true});
- World.add(world,[ground,wl,wr]);
- defs.forEach(d=>{const b=d.body;if(b.position.x>W-10)Body.setPosition(b,{x:W-40,y:b.position.y});if(b.position.y>gy+4)Body.setPosition(b,{x:b.position.x,y:gy-30})});
-}
-function assemble(){
- if(!M)return;asm.forEach(clearTimeout);asm=[];defs.forEach(detach);
- const hx=Math.max(70,W-96),bb=P.base.body;Body.setPosition(bb,{x:hx,y:gA+8-30});Body.setAngle(bb,0);zero(bb);
- ["mid","head","face","nose","scarf","armL","armR","hat"].forEach((k,i)=>asm.push(setTimeout(()=>{const d=P[k],s=slot(d);
-  Body.setPosition(d.body,{x:s.p.x,y:s.p.y-55});Body.setAngle(d.body,s.a+rnd(-.5,.5));zero(d.body);weld(d);spawn(s.p.x,s.p.y,6,0,-1,1.4);save()},70+i*190)));
-}
-function disassemble(){
- if(!M)return;asm.forEach(clearTimeout);asm=[];defs.forEach(detach);
- defs.forEach(d=>{Body.setVelocity(d.body,{x:rnd(-6,6),y:-rnd(5,11)});Body.setAngularVelocity(d.body,rnd(-.3,.3))});
- const b=P.base.body;spawn(b.position.x,b.position.y,16,0,-2,3);save();
-}
-function scatter(){const gy=gA+8;defs.forEach((d,i)=>{Body.setPosition(d.body,{x:rnd(Math.max(60,W-280),W-30),y:gy-60-i*14});Body.setAngle(d.body,rnd(-3,3));zero(d.body)})}
-function hit(x,y){
- if(!M)return null;
- for(let i=ord.length-1;i>=0;i--){const d=P[ord[i]],b=d.body,dx=x-b.position.x,dy=y-b.position.y;
-  if(d.r){if(dx*dx+dy*dy<=(d.r+3)**2)return d}
-  else{const c=Math.cos(b.angle),s=Math.sin(b.angle),lx=dx*c+dy*s,ly=-dx*s+dy*c;if(Math.abs(lx)<=d.sz[0]/2+5&&Math.abs(ly)<=d.sz[1]/2+7)return d}}
- return null;
-}
-
-/* --- рисование --- */
-const rr=(x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,w,h,r)};
-function part(d){
- const b=d.body,glow=hov===d||(drag&&drag.d===d);
- g.save();g.translate(b.position.x,b.position.y);g.rotate(b.angle);
- if(glow){g.shadowColor="rgba(143,208,255,.95)";g.shadowBlur=16}
- if(d.r){const r=d.r,gr=g.createRadialGradient(-r*.35,-r*.4,r*.1,0,0,r);gr.addColorStop(0,"#fff");gr.addColorStop(.6,"#e3edfb");gr.addColorStop(1,"#b3c6e4");
-  g.beginPath();g.arc(0,0,r,0,6.283);g.fillStyle=gr;g.fill();g.shadowBlur=0;g.strokeStyle="rgba(150,180,220,.55)";g.stroke();
-  if(d.k==="mid"){g.fillStyle="#1a1a22";[-9,0,9].forEach(y=>{g.beginPath();g.arc(0,y,2.4,0,6.283);g.fill()})}}
- else if(d.k==="face"){g.fillStyle="#1a1a22";[[-7,-3,2.4],[7,-3,2.4],[-6,4,1.5],[-2,6.5,1.5],[2,6.5,1.5],[6,4,1.5]].forEach(a=>{g.beginPath();g.arc(a[0],a[1],a[2],0,6.283);g.fill()})}
- else if(d.k==="nose"){g.beginPath();g.moveTo(-13,-4);g.lineTo(13,0);g.lineTo(-13,4);g.closePath();g.fillStyle="#ff8a3d";g.fill();g.shadowBlur=0;g.strokeStyle="#c9611f";g.lineWidth=1;g.beginPath();g.moveTo(-6,-1.5);g.lineTo(3,-.5);g.moveTo(-8,1.5);g.lineTo(1,.8);g.stroke()}
- else if(d.k==="scarf"){rr(-21,-5.5,42,11,5);g.fillStyle="#ff5fa2";g.fill();g.shadowBlur=0;g.fillStyle="#c93f7e";rr(8,3,9,21,3);g.fill();g.fillRect(-12,-5.5,3,11);g.fillRect(-2,-5.5,3,11)}
- else if(d.k==="armL"||d.k==="armR"){g.strokeStyle="#7a4a2b";g.lineWidth=3.6;g.lineCap="round";g.beginPath();g.moveTo(-18,0);g.lineTo(18,0);g.moveTo(-5,0);g.lineTo(-1,-9);g.moveTo(8,0);g.lineTo(12,-7);g.stroke()}
- else if(d.k==="hat"){g.fillStyle="#17171d";rr(-17,7,34,6,3);g.fill();rr(-11,-13,22,21,2);g.fill();g.shadowBlur=0;g.fillStyle="#8fd0ff";g.fillRect(-11,0,22,5)}
- g.restore();
-}
-function draw(t){
- raf=requestAnimationFrame(draw);frame++;
- g.clearRect(0,0,W,H);
- if(frame%60===0){const o=gA;meas();if(o!==gA&&M)resizeWorld()}
- const en=window.EN||0,wind=Math.sin(t/4200)*.45;
- /* снежинки */
- g.fillStyle="#fff";
- for(const f of F){
-  if(!rm){f.p+=.012;f.x+=Math.sin(f.p)*.45+wind*f.s;f.y+=f.s*(.8+en*1.2)}
-  if(f.y>H+10||f.x<-20||f.x>W+20){f.x=rnd(0,W);f.y=-10}
-  g.globalAlpha=f.r>2.7?.35:.85;g.beginPath();g.arc(f.x,f.y,f.r,0,6.283);g.fill();
- }
- g.globalAlpha=1;
- /* физика */
- if(M){
-  const dt=Math.min(50,t-(last||t));last=t;acc+=dt;let k=0;
-  while(acc>=16.67&&k++<4){Engine.update(eng,16.67);acc-=16.67}
-  for(const d of defs){const b=d.body;
-   Body.setAngularVelocity(b,b.angularVelocity*.985);
-   if(b.speed>30)Body.setVelocity(b,{x:b.velocity.x*30/b.speed,y:b.velocity.y*30/b.speed});
-   if(d.par&&d.att&&frame>d.grace){const e=dev(d);if(e.d+e.a*8>d.brk){detach(d);spawn(b.position.x,b.position.y,6,0,-1,1.8);save()}}
-   else if(d.par&&!d.att&&!(drag&&drag.d===d)&&b.speed<1.2&&b.position.y>gA-60){const e=dev(d);if(e.d<d.brk*.7&&(d.r||e.a<1)&&frame>d.grace)snap(d)}
-   if(b.speed>1.1&&b.bounds.max.y>gA+2&&Math.random()<b.speed*.012)spawn(b.position.x+rnd(-14,14),gA+8,1,b.velocity.x*.5,-1,1.2)}
-  for(const n of ord)part(P[n]);
- }
- /* брызги снега */
- for(let i=Pt.length-1;i>=0;i--){const q=Pt[i];q.vy+=.22;q.vx*=.985;q.x+=q.vx;q.y+=q.vy;let dead=q.y>H+20||q.x<-20||q.x>W+20;
-  if(q.vy>0&&q.y>gA+4)dead=true;
-  if(dead){Pt.splice(i,1);continue}g.globalAlpha=.9;g.beginPath();g.arc(q.x,q.y,q.r,0,6.283);g.fill()}
- g.globalAlpha=1;
-}
-
-/* --- управление --- */
-function up(){
- if(!drag)return;World.remove(world,drag.c);const d=drag.d;drag=null;B.classList.remove("sgrabbing");swallow=true;setTimeout(()=>swallow=false,120);
- if(d.par&&!d.att){const e=dev(d);if(e.d<d.brk+8&&(d.r||e.a<1.1))snap(d)}
-}
-if(M){
- addEventListener("pointerdown",e=>{
-  if(!on||(e.pointerType==="mouse"&&e.button!==0))return;const d=hit(e.clientX,e.clientY);if(!d)return;
-  e.preventDefault();e.stopPropagation();const b=d.body;
-  drag={d,c:C.create({pointA:{x:e.clientX,y:e.clientY},bodyB:b,pointB:{x:e.clientX-b.position.x,y:e.clientY-b.position.y},length:0,stiffness:.2,damping:.15})};
-  World.add(world,drag.c);B.classList.add("sgrabbing");
- },true);
- addEventListener("pointerup",up);addEventListener("pointercancel",up);
- addEventListener("click",e=>{if(swallow){e.stopPropagation();e.preventDefault()}},true);
- addEventListener("touchmove",e=>{if(drag)e.preventDefault()},{passive:false});
-}
-addEventListener("pointermove",e=>{
- const x=e.clientX,y=e.clientY,t=e.timeStamp;
- if(drag){drag.c.pointA.x=cl(x,0,W);drag.c.pointA.y=cl(y,0,H)}
- if(M&&on&&!drag){hov=hit(x,y);B.classList.toggle("sgrab",!!hov)}
-});
-$("smA").onclick=assemble;$("smD").onclick=disassemble;
-
-function size(){
- D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;g.setTransform(D,0,0,D,0,0);
- meas();
- const c=Math.round(cl(W/11,60,150));while(F.length<c)F.push(flake(0));F.length=c;
- if(M)resizeWorld();
-}
-function apply(){
- B.classList.toggle("winter",on);$("wtB").textContent="❄️ Зимняя тема: "+(on?"вкл":"выкл");
- cancelAnimationFrame(raf);g.clearRect(0,0,W,H);
- if(!on){if(drag)up();hov=null;B.classList.remove("sgrab")}else{last=0;raf=requestAnimationFrame(draw)}
-}
-$("wtB").onclick=()=>{on=!on;try{localStorage.setItem("axioma-winter",on?1:0)}catch(e){}apply()};
-addEventListener("resize",size);
-size();
-if(M){let want=true;try{want=localStorage.getItem("axioma-sm")!=="0"}catch(e){}want?setTimeout(assemble,700):scatter()}
-apply();
-})();
 </script>
 </body>
 </html>
