@@ -371,6 +371,48 @@ body.amoled{--panel:#000;--panel2:#08080b;--line:#15151b}
 #fsP.clipOn .fsc,#fsP.clipOn #fsW{display:none}
 #fsCb{position:absolute;bottom:22px;left:50%;translate:-50% 0;z-index:5;display:none;padding:10px 22px;border-radius:999px;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);font-weight:700;transition:background .2s}
 #fsCb:hover{background:rgba(255,255,255,.28)}
+
+#fsAur{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;mix-blend-mode:screen}
+#fsP .fsm{position:relative;z-index:3}#fsP .fsx{z-index:6}
+#fsCbar{position:absolute;bottom:22px;left:50%;translate:-50% 0;z-index:5;display:none;gap:8px;align-items:center}
+#fsCbar #fsCb{position:static;translate:none;display:block}
+#fsCbar .cs{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);font-size:13px;font-weight:700}
+#fsCbar .cs:hover{background:rgba(255,255,255,.26)}
+
+/* настройки плитками */
+#stM .mc{width:min(680px,94vw);max-height:88vh;overflow:auto}
+#stM .sg{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:14px}
+#stM .sg>small{grid-column:1/-1;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+#stM .sg .pill{margin:0;min-height:54px;padding:10px 14px;border-radius:14px;line-height:1.25;text-align:left;font-size:14px;white-space:normal;transition:translate .2s,background .2s,box-shadow .2s}
+#stM .sg .pill:hover{translate:0 -2px;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+#stM .sg .pal,#stM .sg #imF{grid-column:1/-1}
+#stM #stApp{grid-template-columns:1fr}
+@media(max-width:560px){#stM .sg{grid-template-columns:1fr}}
+/* шапка плеера */
+.ha{flex-wrap:wrap;gap:10px;position:relative}
+.ha>.pill.sm{background:rgba(255,255,255,.08);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.08)}
+#moreMenu{position:absolute;left:0;top:calc(100% + 8px);z-index:30;display:none;flex-direction:column;gap:4px;min-width:220px;padding:8px;background:var(--panel2);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+.ha.mo #moreMenu{display:flex;animation:mcIn .2s}
+#moreMenu .pill{width:100%;justify-content:flex-start;text-align:left;background:transparent}
+#moreMenu .pill:hover{background:var(--line)}
+/* палитра */
+.pal36{grid-template-columns:repeat(12,1fr)!important;gap:6px!important}
+.spec{position:relative;height:26px;border-radius:13px;margin:8px 0 6px;cursor:pointer;touch-action:none;background:linear-gradient(90deg,hsl(0 85% 55%),hsl(30 85% 55%),hsl(60 85% 55%),hsl(90 85% 55%),hsl(120 85% 50%),hsl(150 85% 50%),hsl(180 85% 50%),hsl(210 85% 55%),hsl(240 85% 60%),hsl(270 85% 60%),hsl(300 85% 55%),hsl(330 85% 55%),hsl(360 85% 55%))}
+.spec i{position:absolute;top:50%;width:28px;height:28px;border-radius:50%;border:3px solid #fff;translate:-50% -50%;box-shadow:0 2px 10px rgba(0,0,0,.55);pointer-events:none}
+.specv{font-size:12px;opacity:.7;margin-bottom:6px}
+/* квиз */
+@keyframes qzIn{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+#qzC{width:min(660px,94vw);background:linear-gradient(180deg,hsl(var(--h,260) 35% 16%),#14141c 260px)}
+.qzh{display:flex;justify-content:space-between;font-weight:800;opacity:.85}
+.qzt{height:7px;background:rgba(255,255,255,.1);border-radius:7px;margin:10px 0 6px;overflow:hidden}
+.qzt i{display:block;height:100%;width:100%;border-radius:7px;background:linear-gradient(90deg,hsl(var(--h,260) 90% 60%),hsl(calc(var(--h,260) + 50) 90% 65%))}
+.qzl{font:700 clamp(20px,3vw,28px)/1.3 var(--hd);text-align:center;padding:26px 8px;animation:qzIn .45s both}
+.qzo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qzb{padding:15px;border-radius:14px;background:var(--panel2);color:var(--text);font-weight:700;text-align:left;font-size:15px;transition:translate .2s,background .25s}
+.qzb:hover:not(:disabled){translate:0 -3px;background:hsl(var(--h,260) 45% 28%)}
+.qzb.ok{background:#1f8f4e!important;animation:qzIn .3s}.qzb.bad{background:#a8323e!important}
+.qzr{text-align:center;margin:14px 0 4px}.qzr b{display:block;font-size:64px;color:hsl(var(--h,260) 90% 72%)}.qzr span{opacity:.6}
+@media(max-width:560px){.qzo{grid-template-columns:1fr}}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#000000"><link rel="icon" href="icon.svg" type="image/svg+xml"></head>
 <body>
@@ -381,10 +423,10 @@ body.amoled{--panel:#000;--panel2:#08080b;--line:#15151b}
   <div class="list" id="list"></div>
  </aside>
  <main class="panel" id="main">
-  <div class="top"><div class="chips"><button class="chip on" data-f="all">Все треки</button><button class="chip" data-f="liked">Любимые</button><button class="chip" data-f="top">Чарты</button><button class="chip" data-f="mine">Мои заявки</button><button class="chip" id="modChip" data-f="mod" hidden>Модерация <em id="modN"></em></button></div>
+  <div class="top"><div class="chips"><button class="chip on" data-f="all">Все треки</button><button class="chip" data-f="liked">Любимые</button><button class="chip" data-f="top">Чарты</button><button class="chip" data-f="mine">Мои заявки</button><button class="chip" id="qzChip">🎯 Квиз</button><button class="chip" id="modChip" data-f="mod" hidden>Модерация <em id="modN"></em></button></div>
   <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="text" id="q" placeholder="Что хочешь включить?" autocomplete="off"></label><div class="who"><span class="hello" id="hello"></span><button class="ibtn" id="avBtn" title="Профиль"></button><button class="ibtn" id="setBtn" title="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div></div>
   <div class="scroll">
-   <section class="hero" id="hero" hidden><div class="cov hcov" id="hcov"><b>A</b></div><div class="hi"><small>Сейчас играет</small><h1 id="htitle"></h1><div class="hm" id="hmeta"></div><div class="ha"><button class="hp" id="hp" title="Играть / пауза"></button><button class="pill sm" id="lyBtn" hidden>Текст песни</button><button class="pill sm" id="fxBtn">Эффекты</button><button class="pill sm" id="auBtn" hidden>Автор</button></div></div></section>
+   <section class="hero" id="hero" hidden><div class="cov hcov" id="hcov"><b>A</b></div><div class="hi"><small>Сейчас играет</small><h1 id="htitle"></h1><div class="hm" id="hmeta"></div><div class="ha"><button class="hp" id="hp" title="Играть / пауза"></button><button class="pill sm" id="lyBtn" hidden>Текст песни</button><button class="pill sm" id="shB" title="Скопировать ссылку на эту песню">🔗 Ссылка</button><button class="pill sm" id="fxBtn">🎚 Эффекты</button><button class="pill sm" id="auBtn" hidden>Автор</button></div></div></section>
    <h2>Моя волна</h2>
    <div class="waves">
     <button class="wave w1" data-w="all"><small>Моя волна</small><strong>Играть всё</strong></button>
@@ -432,7 +474,7 @@ body.amoled{--panel:#000;--panel2:#08080b;--line:#15151b}
 </div>
 <div class="modal" id="stM" hidden><div class="mc"><div class="sh"><div class="av" id="stAv"></div><div><h3 id="stName">Гость</h3><div class="mh" id="stSub" style="margin:0"></div></div></div>
 <div class="sg"><small>Аккаунт</small><button class="pill sm" id="prBtn">👤 Редактировать профиль</button><button class="pill sm" id="upBtn">🎵 Выложить песню</button><button class="pill sm" id="uidB">🔑 Скопировать мой UID</button></div>
-<div class="sg"><small>Вид и звук</small><button class="pill sm" id="cvB"></button><button class="pill sm" id="fdB"></button><button class="pill sm" id="amB"></button><button class="pill sm" id="curBtn"></button><button class="pill sm" id="clkBtn"></button><div class="pal" id="thP" style="grid-template-columns:repeat(10,1fr);margin:8px 0 0"></div></div>
+<div class="sg"><small>Вид и звук</small><button class="pill sm" id="cvB"></button><button class="pill sm" id="fdB"></button><button class="pill sm" id="amB"></button><button class="pill sm" id="curBtn"></button><button class="pill sm" id="clkBtn"></button><button class="pill sm" id="slpB"></button><div class="pal" id="thP" style="grid-template-columns:repeat(10,1fr);margin:8px 0 0"></div></div>
 <div class="sg"><small>Музыка</small><button class="pill sm" id="sqB"></button><button class="pill sm" id="pyB"></button><button class="pill sm" id="hkB">⌨ Горячие клавиши</button></div>
 <div class="sg"><small>Данные</small><button class="pill sm" id="exB">📤 Экспорт плейлистов</button><button class="pill sm" id="imB">📥 Импорт плейлистов</button><input type="file" id="imF" accept="application/json" hidden><button class="pill sm" id="rpB" hidden>🚩 Жалобы (модератор)</button><button class="pill sm" id="inB" hidden>📲 Установить приложение</button></div>
 <div class="sg" id="stApp"><small>Приложение</small><button class="pill sm" id="outBtn">Войти</button></div>
@@ -441,10 +483,10 @@ body.amoled{--panel:#000;--panel2:#08080b;--line:#15151b}
  <h3>Выложить песню</h3><p class="mh">Сначала трек проверит модератор. Когда он его выложит, песню увидят все.</p>
  <label>Автор<input type="text" id="upArtist" maxlength="80"></label>
  <label>Название песни<input type="text" id="upTitle" maxlength="80"></label>
- <label>Файл песни (mp3, до 6 МБ)<input type="file" id="upFile" accept="audio/*"></label>
+ <label>Файл песни (mp3, до 10 МБ)<input type="file" id="upFile" accept="audio/*"></label>
  <label>Обложка (по желанию)<input type="file" id="upCover" accept="image/*"></label>
  <label>Текст песни (по желанию)<textarea id="upLy" rows="6" maxlength="12000"></textarea>
-<div style="margin:10px 0 4px">Цвет песни (меняет интерфейс и палочки)</div><div class="pal" id="upPal"></div><input type="hidden" id="upC" value="260"><input type="text" id="upClip" placeholder="🎬 Ссылка на клип YouTube (необязательно)" style="width:100%;box-sizing:border-box;margin:6px 0"></label>
+<div style="margin:10px 0 4px">Цвет песни — выбери на палитре или двигай ползунок спектра</div><div class="pal" id="upPal"></div><input type="hidden" id="upC" value="260"><input type="text" id="upClip" placeholder="🎬 Ссылка на клип YouTube (необязательно)" style="width:100%;box-sizing:border-box;margin:6px 0"></label>
  <div class="err" id="upErr"></div>
  <div class="mb"><button class="pill sm" data-close>Отмена</button><button class="pill sm" id="aqBtn">Авто-разметка</button><button class="pill sm" id="fyBtn">Найти текст</button><button class="pill sm" id="syBtn">Разметить текст</button><button class="pill sm" id="edBtn">Редактор таймингов</button><button class="pill" id="upGo">Отправить на модерацию</button></div>
 </div></div>
@@ -459,7 +501,7 @@ body.amoled{--panel:#000;--panel2:#08080b;--line:#15151b}
 <label>Бас <b id="fxBv">0</b> дБ<input type="range" id="fxB" min="-10" max="12" value="0"></label>
 <label>Средние <b id="fxMv">0</b> дБ<input type="range" id="fxMd" min="-10" max="10" value="0"></label><label>Высокие <b id="fxTv">0</b> дБ<input type="range" id="fxT" min="-10" max="10" value="0"></label><div class="mb" style="justify-content:flex-start"><button class="pill sm" id="fxSave">Сохранить пресет</button><button class="pill sm" id="fxLoad">Мой пресет</button></div>
 <div class="mb"><button class="pill" data-close>Закрыть</button></div></div></div>
-<div class="modal" id="lyM" hidden><div class="mc"><h3 id="lyT"></h3><pre id="lyB"></pre><div class="mb"><button class="pill" data-close>Закрыть</button></div></div></div>
+<div class="modal" id="lyM" hidden><div class="mc"><h3 id="lyT"></h3><pre id="lyB"></pre><div class="mb"><button class="pill" id="lyNow">⤵ К текущей строке</button><button class="pill" data-close>Закрыть</button></div></div></div>
 <div class="modal" id="edM" hidden><div class="mc" style="width:min(720px,94vw)"><h3>Редактор таймингов</h3><p class="mh">▶ — играть с этой строки, ⏱ — поставить на текущий момент, ± — сдвиг на 0.1 с.</p><div class="mb" style="justify-content:flex-start;align-items:center"><button class="pill sm" id="edP">Играть / пауза</button><button class="pill sm" id="edA">Все −0.1</button><button class="pill sm" id="edB">Все +0.1</button><span id="edT" style="color:var(--dim)">00:00.00</span></div><div id="edL"></div><div class="mb"><button class="pill sm" data-close>Отмена</button><button class="pill" id="edS">Сохранить в текст</button></div></div></div>
 <div class="toast" id="toast"></div>
 <div class="drop" id="drop">Отпусти файлы, чтобы добавить</div>
@@ -682,7 +724,9 @@ async function showLy(t){if(!t)return;
  t={...t,lyrics:tx};lyTr=t;LY=parseLy(t);
  $("lyB").innerHTML=LY.map((o,k)=>'<div class="ll" data-k="'+k+'">'+o.s.split(/(\s+)/).map(w=>/\S/.test(w)?'<span class="w">'+esc(w)+'</span>':w).join("")+'</div>').join("")+(LY.length&&LY[0].t===null?'<div style="opacity:.4;font-size:12px;margin-top:10px">Тайм-кодов нет — подсветка примерная</div>':"");
  $("lyM").hidden=false;lyI=-1;lyTick()}
-function lyTick(){if($("lyM").hidden||!lyTr||!tracks[cur]||tracks[cur].id!==lyTr.id)return;const k=lyIdx();if(k===lyI)return;lyI=k;document.querySelectorAll("#lyB .ll").forEach(e=>{const n=+e.dataset.k;e.classList.toggle("on",n===k);e.classList.toggle("near",Math.abs(n-k)===1)});const e=document.querySelector('#lyB .ll[data-k="'+k+'"]');if(e)e.scrollIntoView({block:"center",behavior:"smooth"})}
+function lyTick(){if($("lyM").hidden||!lyTr||!tracks[cur]||tracks[cur].id!==lyTr.id)return;const k=lyIdx();if(k===lyI)return;lyI=k;document.querySelectorAll("#lyB .ll").forEach(e=>{const n=+e.dataset.k;e.classList.toggle("on",n===k);e.classList.toggle("near",Math.abs(n-k)===1)});}
+function lyGo(){const e=document.querySelector("#lyB .ll.on");if(!e)return toast("Эта строка ещё не началась");e.scrollIntoView({block:"center",behavior:"smooth"})}
+$("lyNow").onclick=lyGo;
 function playTick(){const t=tracks[cur];if(!t||audio.currentTime<20||playedId===t.id)return;playedId=t.id;if(me&&t.src==="net"&&t.status==="approved"){const b=db.batch();b.set(db.collection("plays").doc(t.id+"_"+me.uid),{uid:me.uid,song:t.id});b.set(db.collection("stats").doc(t.id),{plays:firebase.firestore.FieldValue.increment(1)},{merge:true});b.commit().catch(()=>{})}}
 async function cloudLike(t){const lr=db.collection("likes").doc(t.id+"_"+me.uid),sr=db.collection("stats").doc(t.id),b=db.batch(),inc=firebase.firestore.FieldValue.increment;if(t.liked){b.set(lr,{uid:me.uid,song:t.id});b.set(sr,{likes:inc(1)},{merge:true})}else{b.delete(lr);b.set(sr,{likes:inc(-1)},{merge:true})}try{await b.commit()}catch(e){}}
 $("lyBtn").onclick=()=>showLy(tracks[cur]);
@@ -693,7 +737,7 @@ $("upGo").onclick=async()=>{
  if(!ar||!ti)return er.textContent="Заполни автора и название песни";
  if(!f)return er.textContent="Выбери файл песни";
  if(!f.type.startsWith("audio/")&&!/\.(mp3|wav|ogg|m4a|flac|aac)$/i.test(f.name))return er.textContent="Нужен аудиофайл";
- if(f.size>6*1024*1024)return er.textContent="Файл больше 6 МБ";
+ if(f.size>10*1024*1024)return er.textContent="Файл больше 10 МБ";
  const clip=ytId($("upClip").value);if($("upClip").value.trim()&&!clip)return er.textContent="Не понял ссылку на клип — нужна ссылка с YouTube";
  if(ar.length>80||ti.length>80)return er.textContent="Автор и название — до 80 символов";
  if(ly.length>12000)return er.textContent="Текст песни — до 12 000 символов";
@@ -761,8 +805,14 @@ function mkPS(ctx){const N=16384,W=2048,sp=ctx.createScriptProcessor(1024,2,2),B
    for(let i=0;i<n;i++){b[ww]=inp[i];let o=0;for(let k=0;k<2;k++){let ph=pp+k*.5;if(ph>=1)ph-=1;const rd=ww-ph*W,i0=Math.floor(rd),f=rd-i0,v=b[((i0%N)+N)%N]*(1-f)+b[(((i0+1)%N)+N)%N]*f,g=Math.sin(Math.PI*ph);o+=v*g*g}
     out[i]=o;ww=(ww+1)%N;pp+=(1-r)/W;if(pp>=1)pp-=1;if(pp<0)pp+=1}w2=ww;p2=pp}
   w=w2;p=p2};return sp}
-(()=>{const P=$("upPal");for(let h=0;h<360;h+=20)P.insertAdjacentHTML("beforeend",'<button type="button" class="cwt'+(h===260?" on":"")+'" data-h="'+h+'" style="background:hsl('+h+',80%,55%);--c:hsl('+h+',80%,55%)"></button>');
- P.onclick=e=>{const b=e.target.closest(".cwt");if(!b)return;P.querySelectorAll(".cwt").forEach(x=>x.classList.toggle("on",x===b));$("upC").value=b.dataset.h;document.querySelector("main").style.setProperty("--h",b.dataset.h)}})();
+(()=>{const P=$("upPal");P.classList.add("pal36");
+ P.insertAdjacentHTML("beforebegin",'<div class="spec" id="upSp"><i id="upKn"></i></div><div class="specv" id="upSv">Цвет: 260°</div>');
+ for(let h=0;h<360;h+=10)P.insertAdjacentHTML("beforeend",'<button type="button" class="cwt" data-h="'+h+'" style="background:hsl('+h+',85%,55%);--c:hsl('+h+',85%,55%)"></button>');
+ const SP=$("upSp"),KN=$("upKn");
+ const setH=h=>{h=Math.max(0,Math.min(360,Math.round(h)));$("upC").value=h;KN.style.left=h/360*100+"%";KN.style.background="hsl("+h+",85%,55%)";$("upSv").textContent="Цвет: "+h+"°";document.querySelector("main").style.setProperty("--h",h);P.querySelectorAll(".cwt").forEach(x=>x.classList.toggle("on",Math.abs(+x.dataset.h-h)<5))};
+ const fromEv=e=>{const r=SP.getBoundingClientRect();setH((e.clientX-r.left)/r.width*360)};let dr=false;
+ SP.onpointerdown=e=>{dr=true;SP.setPointerCapture(e.pointerId);fromEv(e)};SP.onpointermove=e=>{if(dr)fromEv(e)};SP.onpointerup=()=>{dr=false};
+ P.onclick=e=>{const b=e.target.closest(".cwt");if(b)setH(+b.dataset.h)};setH(260)})();
 let SY={a:null,lines:[],i:0,out:[]};
 function syDraw(){$("syL").innerHTML=SY.lines.map((l,k)=>'<div class="ll'+(k===SY.i?' on':'')+'">'+esc(l)+'</div>').join("");const e=document.querySelector("#syL .on");if(e)e.scrollIntoView({block:"center"})}
 function syTap(){if(SY.i>=SY.lines.length)return;const t=SY.a.currentTime,m=Math.floor(t/60);SY.out.push("["+String(m).padStart(2,"0")+":"+(t-m*60).toFixed(2).padStart(5,"0")+"] "+SY.lines[SY.i]);SY.i++;syDraw();if(SY.i>=SY.lines.length){SY.a.pause();$("upLy").value=SY.out.join("\n");$("syM").hidden=true;toast("Тайм-коды расставлены")}}
@@ -862,6 +912,52 @@ addEventListener("keydown",e=>{if(e.code==="Space"&&!$("syM").hidden){e.preventD
  window.clickFx=fx;
  const set=()=>{cb.textContent="Клик: "+LB[mode]};set();
  cb.onclick=()=>{mode=MODES[(MODES.indexOf(mode)+1)%MODES.length];localStorage.setItem("axioma-clk",mode);set();I.length=0;if(mode!=="off"&&mode!=="boom"){const r=cb.getBoundingClientRect();fx(r.left+r.width/2,r.top+r.height/2,()=>{})}}})();
+(()=>{const b=$("slpB"),OPT=[0,15,30,45,60,90];let i=0,end=0,tm=null,fd=null;
+ const lbl=()=>{b.textContent="😴 Таймер сна: "+(end?Math.max(1,Math.ceil((end-Date.now())/60000))+" мин":"выкл")};lbl();
+ const stop=()=>{end=0;if(tm){clearInterval(tm);tm=null}lbl()};
+ b.onclick=()=>{i=(i+1)%OPT.length;if(fd){clearInterval(fd);fd=null}stop();const m=OPT[i];if(!m)return toast("Таймер сна выключен");end=Date.now()+m*60000;lbl();toast("Музыка плавно затихнет через "+m+" мин");
+  tm=setInterval(()=>{const left=end-Date.now();if(left>8000){lbl();return}clearInterval(tm);tm=null;const v0=audio.volume,t0=Date.now();
+   fd=setInterval(()=>{const k=(Date.now()-t0)/Math.max(1,left);audio.volume=Math.max(0,v0*(1-k));if(k>=1){clearInterval(fd);fd=null;audio.pause();audio.volume=v0;end=0;lbl();toast("Спокойной ночи 🌙")}},100)},500)}})();
+(()=>{ /* ссылка на песню */
+ let shareId=(location.hash.match(/^#song=([A-Za-z0-9]+)/)||[])[1]||null,tries=0;
+ $("shB").onclick=async()=>{const t=tracks[cur];if(!t)return toast("Сначала включи песню");if(t.src!=="net"||t.status!=="approved")return toast("Ссылку можно сделать только для выложенных песен из сети");
+  const url=location.origin+location.pathname+"#song="+t.id;try{await navigator.clipboard.writeText(url);toast("🔗 Ссылка скопирована")}catch(e){prompt("Скопируй ссылку:",url)}};
+ const iv=setInterval(()=>{if(!shareId||++tries>120){clearInterval(iv);return}const i=tracks.findIndex(x=>x.id===shareId);if(i<0)return;shareId=null;clearInterval(iv);load(i,false);toast("Песня по ссылке открыта — нажми ▶")},500);
+ /* меню «Ещё» в шапке плеера */
+ const ha=$("hp").parentElement,mb=document.createElement("button");mb.className="pill sm";mb.id="moreBtn";mb.textContent="⋯ Ещё";const mm=document.createElement("div");mm.id="moreMenu";ha.append(mb,mm);
+ const KEEP=new Set(["hp","lyBtn","fsB","shB","moreBtn","moreMenu"]);
+ const tidy=()=>{[...ha.children].forEach(el=>{if(!KEEP.has(el.id)&&el.tagName==="BUTTON")mm.appendChild(el)})};tidy();
+ new MutationObserver(tidy).observe(ha,{childList:true});
+ mb.onclick=e=>{e.stopPropagation();ha.classList.toggle("mo")};addEventListener("click",e=>{if(!e.target.closest("#moreMenu,#moreBtn"))ha.classList.remove("mo")});
+})();
+(()=>{ /* квиз */
+ const M=document.createElement("div");M.className="modal";M.id="qzM";M.hidden=true;M.innerHTML='<div class="mc" id="qzC"></div>';document.body.append(M);const C=$("qzC");
+ let Qs=[],qi=0,score=0,right=0,streak=0,locked=false,tm=null;
+ const lines=t=>(t.lyrics||LYC.get(t.id)||"").split(/\r?\n/).map(l=>l.replace(/\[[^\]]*\]/g,"").trim()).filter(l=>l.length>=18&&l.length<=90&&l.split(/\s+/).length>=3);
+ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+ const msg=(h,p)=>{C.innerHTML='<h3>'+h+'</h3><p class="mh">'+p+'</p><div class="mb"><button class="pill" data-close>Закрыть</button></div>'};
+ async function build(){msg("🎯 Квиз: угадай песню по строчке","Собираю вопросы…");
+  const pool=tracks.filter(t=>t.name);let ok=pool.filter(t=>lines(t).length>=2);
+  if(ok.length<4){for(const t of pool.filter(t=>!(t.lyrics||LYC.get(t.id))).slice(0,10)){const x=await findLy(t.artist||"",t.name,t.dur);if(x)LYC.set(t.id,x)}ok=pool.filter(t=>lines(t).length>=2)}
+  if(ok.length<4||pool.length<4)return msg("🎯 Квиз","Нужно минимум 4 песни с текстом. Добавь тексты к песням или загрузи больше треков, и квиз появится.");
+  const names=[...new Set(pool.map(t=>t.name))];
+  Qs=shuf(ok).slice(0,10).map(t=>{const ls=lines(t);return{line:ls[Math.random()*ls.length|0],ans:t.name,hue:t.hue,opts:shuf([t.name,...shuf(names.filter(n=>n!==t.name)).slice(0,3)])}});
+  qi=0;score=0;right=0;streak=0;show()}
+ function show(){clearInterval(tm);if(qi>=Qs.length)return end();const q=Qs[qi];locked=false;M.style.setProperty("--h",q.hue);
+  C.innerHTML='<div class="qzh"><span>Вопрос '+(qi+1)+' / '+Qs.length+'</span><span>⭐ '+score+(streak>1?' &nbsp;🔥×'+streak:'')+'</span></div><div class="qzt"><i id="qzTi"></i></div><div class="qzl" key="'+qi+'">«'+esc(q.line)+'»</div><div class="qzo">'+q.opts.map((o,k)=>'<button class="qzb" data-o="'+k+'">'+esc(o)+'</button>').join("")+'</div><div class="mb"><button class="pill sm" data-close>Выйти</button></div>';
+  const t0=Date.now();tm=setInterval(()=>{if(M.hidden){clearInterval(tm);return}const left=15-(Date.now()-t0)/1000,el=$("qzTi");if(el)el.style.width=Math.max(0,left/15*100)+"%";if(left<=0)pick(-1,0)},100)}
+ function pick(k,left){if(locked)return;locked=true;clearInterval(tm);const q=Qs[qi],bs=[...C.querySelectorAll(".qzb")];
+  const left2=left==null?(15-0):left;let good=k>=0&&q.opts[k]===q.ans;
+  if(good){streak++;right++;const el=$("qzTi"),lf=el?parseFloat(el.style.width)/100*15:5;score+=100+Math.round(lf*10)+(streak>1?(streak-1)*20:0)}else streak=0;
+  bs.forEach((b,i)=>{if(q.opts[i]===q.ans)b.classList.add("ok");else if(i===k)b.classList.add("bad");b.disabled=true});
+  if(!good&&k<0)toast("Время вышло! Это «"+q.ans+"»");
+  setTimeout(()=>{qi++;show()},1300)}
+ function end(){const best=+(localStorage.getItem("axioma-quiz-best")||0),nb=score>best;if(nb)localStorage.setItem("axioma-quiz-best",score);
+  C.innerHTML='<h3>🏁 Готово!</h3><div class="qzr"><b>'+score+'</b><span>очков</span></div><p class="mh" style="text-align:center">Угадано '+right+' из '+Qs.length+(nb?' · 🏆 новый рекорд!':' · рекорд: '+best)+'</p><div class="mb"><button class="pill sm" data-close>Закрыть</button><button class="pill" id="qzAgain">Ещё раз</button></div>';
+  $("qzAgain").onclick=build}
+ C.onclick=e=>{const b=e.target.closest(".qzb");if(b)pick(+b.dataset.o)};
+ $("qzChip").onclick=()=>{M.hidden=false;build()};
+})();
 function initAudio(){
  if(ctx)return;
  try{ctx=new(window.AudioContext||window.webkitAudioContext)();an=ctx.createAnalyser();an.fftSize=256;an.smoothingTimeConstant=.82;
@@ -1091,26 +1187,49 @@ $("setBtn").addEventListener("click",()=>{$("rpB").hidden=!isMod});
 document.body.insertAdjacentHTML("beforeend",'<div id="fsP" hidden><div class="fsbg" id="fsBg"></div><button class="fsx" id="fsX">✕</button><div class="fsm"><div class="cov fsc" id="fsC"></div><div class="fst"><div class="fsn" id="fsN"></div><div class="fsa" id="fsA"></div><div class="fsl" id="fsL"></div><canvas id="fsW"></canvas><div class="fsb"><button id="fsPv">⏮</button><button id="fsPp"></button><button id="fsNx">⏭</button></div><div id="fsBpm"></div></div></div></div>');
 const ytId=u=>{u=(u||"").trim();if(!u)return"";const m=u.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/|live\/)([A-Za-z0-9_-]{11})/)||(/^[A-Za-z0-9_-]{11}$/.test(u)?[0,u]:null);return m?m[1]:""};
 const fsP=$("fsP");let fsId=null;
-fsP.insertAdjacentHTML("afterbegin",'<div id="fsClip"><iframe id="fsCf" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1"></iframe></div><button id="fsCb">🎬 Скрыть клип</button>');
-let clipHide=localStorage.getItem("axioma-cliphide")==="1",clipId=null,ytT=0,ytSt=-1,ytAt=0;
+fsP.insertAdjacentHTML("afterbegin",'<canvas id="fsAur"></canvas>');
+const fsAur=$("fsAur"),ag=fsAur.getContext("2d");let aT=0,aLast=0,aEn=0;const aRing=[],aDust=Array.from({length:46},()=>({x:Math.random(),y:Math.random(),s:.6+Math.random()*2.4,v:.02+Math.random()*.06,p:Math.random()*6.28}));let aHot=false;
+function fsAurDraw(ts){const r=Math.min(1.5,devicePixelRatio||1),w=fsAur.clientWidth*r,h=fsAur.clientHeight*r;if(!w)return;if(fsAur.width!==w||fsAur.height!==h){fsAur.width=w;fsAur.height=h}
+ const dt=Math.min(.05,(ts-aLast)/1000||0);aLast=ts;const live=!audio.paused;aEn+=(Math.min(1,window.EN||0)-aEn)*.25;const en=live?aEn:0;aT+=dt*(live?1:.35);
+ const t=aT,hu=TH!=null?TH:(tracks[cur]?tracks[cur].hue:260),M=Math.max(w,h);ag.clearRect(0,0,w,h);ag.globalCompositeOperation="lighter";
+ for(let i=0;i<6;i++){const cx=w*(.5+.4*Math.sin(t*(.17+i*.05)+i*1.9)),cy=h*(.5+.36*Math.cos(t*(.13+i*.04)+i*2.3)),rad=M*(.26+.07*Math.sin(t*.6+i)+en*.1),hh=hu+i*24-50,g=ag.createRadialGradient(cx,cy,0,cx,cy,rad);
+  g.addColorStop(0,"hsla("+hh+",85%,55%,"+(.3+en*.28)+")");g.addColorStop(1,"hsla("+hh+",85%,45%,0)");ag.fillStyle=g;ag.fillRect(cx-rad,cy-rad,rad*2,rad*2)}
+ for(let k=0;k<3;k++){const base=h*(.28+k*.17),amp=h*(.05+en*.07),hh=hu+k*35;ag.beginPath();ag.moveTo(0,h);
+  for(let x=0;x<=w;x+=w/48){ag.lineTo(x,base+Math.sin(x/w*5+t*(.7+k*.25)+k)*amp+Math.sin(x/w*11-t*.9+k*2)*amp*.4)}
+  ag.lineTo(w,h);ag.closePath();const g=ag.createLinearGradient(0,base-amp,0,base+h*.35);g.addColorStop(0,"hsla("+hh+",90%,62%,"+(.14+en*.12)+")");g.addColorStop(1,"hsla("+hh+",90%,50%,0)");ag.fillStyle=g;ag.fill()}
+ if(en>.55&&!aHot){aRing.push({r:20,a:.7});aHot=true}if(en<.4)aHot=false;
+ for(let i=aRing.length-1;i>=0;i--){const q=aRing[i];q.r+=M*.012;q.a*=.95;if(q.a<.02){aRing.splice(i,1);continue}ag.strokeStyle="hsla("+hu+",90%,70%,"+q.a+")";ag.lineWidth=2*r;ag.beginPath();ag.arc(w*.5,h*.5,q.r,0,6.283);ag.stroke()}
+ aDust.forEach(p=>{p.y-=p.v*dt*(1+en*3);if(p.y<-.05){p.y=1.05;p.x=Math.random()}ag.fillStyle="hsla("+(hu+30)+",90%,80%,"+(.25+en*.3)+")";ag.beginPath();ag.arc((p.x+Math.sin(t*.4+p.p)*.02)*w,p.y*h,p.s*r*(1+en*.8),0,6.283);ag.fill()});
+ ag.globalCompositeOperation="source-over"}
+fsP.insertAdjacentHTML("afterbegin",'<div id="fsClip"><iframe id="fsCf" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1"></iframe></div><div id="fsCbar"><button class="cs" id="fsCm5" title="Клип показывается позже песни? Сдвинь вперёд (+). Раньше — назад (−)">−5с</button><button class="cs" id="fsCm">−0.5</button><button id="fsCb">🎬 Скрыть клип</button><button class="cs" id="fsCp">+0.5</button><button class="cs" id="fsCp5">+5с</button></div>');
+let clipHide=localStorage.getItem("axioma-cliphide")==="1",clipId=null,ytT=0,ytTAt=0,ytSt=-1,ytAt=0,ytSeek=0,ytFirst=false,ytRate=1;
+const clipOff=()=>{const t=tracks[cur];return t?+(localStorage.getItem("axioma-clipoff-"+t.id)||0):0};
 const ytCmd=(f,a)=>{try{$("fsCf").contentWindow.postMessage(JSON.stringify({event:"command",func:f,args:a||[]}),"*")}catch(e){}};
-addEventListener("message",e=>{if(!/youtube/.test(e.origin))return;try{const d=typeof e.data==="string"?JSON.parse(e.data):e.data;if(d&&d.event==="infoDelivery"&&d.info){if(typeof d.info.currentTime==="number")ytT=d.info.currentTime;if(typeof d.info.playerState==="number")ytSt=d.info.playerState}}catch(x){}});
-$("fsCf").addEventListener("load",()=>{try{$("fsCf").contentWindow.postMessage(JSON.stringify({event:"listening",id:1,channel:"widget"}),"*")}catch(e){}ytCmd("mute")});
+addEventListener("message",e=>{if(!/youtube/.test(e.origin))return;try{const d=typeof e.data==="string"?JSON.parse(e.data):e.data;if(d&&d.event==="infoDelivery"&&d.info){
+ if(typeof d.info.currentTime==="number"){ytT=d.info.currentTime;ytTAt=performance.now();if(ytFirst){ytFirst=false;ytSeek=performance.now();ytCmd("seekTo",[Math.max(0,audio.currentTime+clipOff()+.4),true])}}
+ if(typeof d.info.playerState==="number")ytSt=d.info.playerState}}catch(x){}});
+$("fsCf").addEventListener("load",()=>{ytFirst=true;try{$("fsCf").contentWindow.postMessage(JSON.stringify({event:"listening",id:1,channel:"widget"}),"*")}catch(e){}ytCmd("mute")});
 const fsClipStop=()=>{if(clipId){clipId=null;$("fsCf").src="about:blank"}fsP.classList.remove("clipOn")};
-const fsClipTick=t=>{const id=t&&t.clip||"";$("fsCb").style.display=id?"block":"none";$("fsCb").textContent=clipHide?"🎬 Показать клип":"🎬 Скрыть клип";
- const show=!!id&&!clipHide;fsP.classList.toggle("clipOn",show);
+const fsClipTick=t=>{const id=t&&t.clip||"";$("fsCbar").style.display=id?"flex":"none";$("fsCb").textContent=clipHide?"🎬 Показать клип":"🎬 Скрыть клип";
+ const show=!!id&&!clipHide;fsP.classList.toggle("clipOn",show);document.querySelectorAll("#fsCbar .cs").forEach(b=>b.style.display=show?"block":"none");
  if(!show){if(clipId){clipId=null;$("fsCf").src="about:blank"}return}
- if(clipId!==id){clipId=id;ytT=0;ytSt=-1;$("fsCf").src="https://www.youtube-nocookie.com/embed/"+id+"?enablejsapi=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&autoplay=1&loop=1&playlist="+id+"&origin="+encodeURIComponent(location.origin);return}
- const n=performance.now();if(n-ytAt<600)return;ytAt=n;
- if(audio.paused){if(ytSt===1)ytCmd("pauseVideo")}else{if(ytSt!==1)ytCmd("playVideo");if(Math.abs(audio.currentTime-ytT)>1.5)ytCmd("seekTo",[audio.currentTime,true])}};
+ if(clipId!==id){clipId=id;ytT=0;ytSt=-1;ytFirst=false;$("fsCf").src="https://www.youtube-nocookie.com/embed/"+id+"?enablejsapi=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&disablekb=1&autoplay=1&loop=1&playlist="+id+"&origin="+encodeURIComponent(location.origin);return}
+ const n=performance.now();if(n-ytAt<250)return;ytAt=n;
+ const tg=audio.currentTime+clipOff(),now=ytSt===1?ytT+(n-ytTAt)/1000*(audio.playbackRate||1):ytT;
+ const RT=[.25,.5,.75,1,1.25,1.5,1.75,2],ar=audio.playbackRate||1,yr=RT.reduce((a,b)=>Math.abs(b-ar)<Math.abs(a-ar)?b:a);if(yr!==ytRate){ytRate=yr;ytCmd("setPlaybackRate",[yr])}
+ if(audio.paused){if(ytSt===1)ytCmd("pauseVideo");return}
+ if(ytSt!==1){if(Math.abs(now-tg)>.5&&n-ytSeek>800){ytSeek=n;ytCmd("seekTo",[tg+.3,true])}ytCmd("playVideo");return}
+ if(Math.abs(now-tg)>.4&&n-ytSeek>1500){ytSeek=n;ytCmd("seekTo",[tg+.3,true])}};
 $("fsCb").onclick=()=>{clipHide=!clipHide;localStorage.setItem("axioma-cliphide",clipHide?1:0)};
+const clipNudge=d=>{const t=tracks[cur];if(!t)return;const v=Math.round((clipOff()+d)*10)/10;localStorage.setItem("axioma-clipoff-"+t.id,v);ytSeek=performance.now();ytCmd("seekTo",[audio.currentTime+v+.3,true]);toast("Сдвиг клипа: "+(v>0?"+":"")+v+" с")};
+[["fsCm5",-5],["fsCm",-.5],["fsCp",.5],["fsCp5",5]].forEach(([id,d])=>$(id).onclick=()=>clipNudge(d));
 const toggleFs=()=>{if(fsP.hidden){fsId=null;fsP.hidden=false;if(fsP.requestFullscreen)fsP.requestFullscreen().catch(()=>{})}else{fsP.hidden=true;if(document.fullscreenElement)document.exitFullscreen()}};
 $("fsB").onclick=toggleFs;$("fsX").onclick=toggleFs;$("fsPv").onclick=()=>step(-1);$("fsNx").onclick=()=>step(1);$("fsPp").onclick=()=>toggle();
 document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)fsP.hidden=true});
 addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;const k=e.key.toLowerCase();if(k==="f"||k==="а")toggleFs();if(e.key==="Escape"&&!fsP.hidden)toggleFs()});
 const fsw=$("fsW"),fsg=fsw.getContext("2d");
 (function F(){requestAnimationFrame(F);if(fsP.hidden){fsClipStop();return}const t=tracks[cur],key=t?t.id:"";
- fsClipTick(t);if(key!==fsId){fsId=key;$("fsN").textContent=t?t.name:"Ничего не играет";$("fsA").textContent=t?(t.artist||""):"";$("fsC").innerHTML=t?cvr(t):"";fsP.style.setProperty("--h",t?t.hue:260);$("fsC").style.setProperty("--h",t?t.hue:260);$("fsBg").style.background=t&&t.cover?"url("+t.cover+") center/cover":"radial-gradient(circle at 30% 20%,hsl("+(t?t.hue:260)+" 70% 30%),#000)"}
+ fsAurDraw(performance.now());fsClipTick(t);if(key!==fsId){fsId=key;$("fsN").textContent=t?t.name:"Ничего не играет";$("fsA").textContent=t?(t.artist||""):"";$("fsC").innerHTML=t?cvr(t):"";fsP.style.setProperty("--h",t?t.hue:260);$("fsC").style.setProperty("--h",t?t.hue:260);$("fsBg").style.background=t&&t.cover?"url("+t.cover+") center/cover":"radial-gradient(circle at 30% 20%,hsl("+(t?t.hue:260)+" 70% 30%),#000)"}
  $("fsPp").innerHTML=audio.paused?I.play:I.pause;$("fsBpm").textContent=window.BPMv&&!audio.paused?"♩ ~"+window.BPMv+" BPM":"";
  let l="";try{if(lyTr&&t&&lyTr.id===t.id&&LY.length&&LY[0].t!==null){const k=lyIdx();if(k>=0)l=LY[k].s}}catch(e){}$("fsL").textContent=l;
  const r=devicePixelRatio||1,w=fsw.clientWidth*r,h=fsw.clientHeight*r;if(!w)return;if(fsw.width!==w||fsw.height!==h){fsw.width=w;fsw.height=h}fsg.clearRect(0,0,w,h);const n=WF?WF.length:120,p=audio.duration?audio.currentTime/audio.duration:0,bw=w/n,hh=TH!=null?TH:(t?t.hue:260);
