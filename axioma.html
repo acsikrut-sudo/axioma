@@ -447,6 +447,730 @@ body.amoled{--panel:#000;--panel2:#08080b;--line:#15151b}
 #fbM details{background:var(--panel2);border-radius:12px;padding:10px 14px;margin:6px 0;color:var(--dim);font-size:14px}
 #fbM summary{cursor:pointer;color:var(--text)}
 </style>
+
+<!-- WINTER_CSS_START -->
+<style id="winterThemeStyles">
+/* ===== Axioma: зимняя тема, снег и сетевая панель ===== */
+body.winter{
+  --bg:#061321;
+  --panel:#0a1d2e;
+  --panel2:#10283d;
+  --line:#28475d;
+  --text:#f2fbff;
+  --dim:#91afc1;
+  --a:#8ed8ff;
+  --b:#d8f3ff;
+  color-scheme:dark;
+  background:
+    radial-gradient(circle at 15% 10%,rgba(125,204,255,.13),transparent 34%),
+    radial-gradient(circle at 85% 85%,rgba(205,239,255,.1),transparent 30%),
+    linear-gradient(180deg,#05101c,#0a1b2c 55%,#06101b);
+}
+body.winter .panel{
+  background:linear-gradient(155deg,rgba(16,40,63,.97),rgba(7,20,34,.98));
+  box-shadow:inset 0 1px 0 rgba(226,248,255,.12),0 18px 42px rgba(0,0,0,.24);
+}
+body.winter main{
+  background:
+    radial-gradient(38% 48% at 18% 12%,rgba(135,217,255,.2),transparent),
+    radial-gradient(30% 42% at 84% 24%,rgba(221,246,255,.13),transparent),
+    linear-gradient(180deg,rgba(19,58,84,.88),var(--panel) 460px);
+}
+body.winter main::before{
+  background:
+    radial-gradient(32% 48% at 24% 30%,rgba(142,216,255,.2),transparent),
+    radial-gradient(28% 40% at 78% 20%,rgba(220,247,255,.13),transparent);
+}
+body.winter .bar{
+  background:linear-gradient(180deg,rgba(205,239,255,.09),transparent 65%),var(--panel);
+}
+body.winter .search{
+  background:rgba(221,245,255,.09);
+  border-color:rgba(217,244,255,.14);
+}
+body.winter .search:focus-within{
+  border-color:#9cdefd;
+  background:rgba(221,245,255,.13);
+  box-shadow:0 0 0 4px rgba(143,215,255,.13);
+}
+body.winter .chip{
+  background:rgba(213,241,255,.09);
+  border:1px solid rgba(219,246,255,.08);
+}
+body.winter .chip:hover{
+  background:rgba(213,241,255,.16);
+}
+body.winter .chip.on,
+body.winter .pill.on,
+body.winter .tabs button.on{
+  color:#092033;
+  background:linear-gradient(180deg,#f4fcff,#ccecff);
+  box-shadow:0 5px 15px rgba(101,191,235,.2);
+}
+body.winter .pill.sm{
+  background:rgba(213,241,255,.1);
+  border-color:rgba(219,246,255,.09);
+}
+body.winter .pill.sm:hover{
+  background:rgba(213,241,255,.17);
+}
+body.winter .row:hover,
+body.winter .card:hover,
+body.winter .card.on,
+body.winter .q:hover{
+  background:rgba(150,220,255,.1);
+}
+body.winter .q,
+body.winter .kc,
+body.winter .plc,
+body.winter .act{
+  background:rgba(15,42,64,.88);
+  border-color:rgba(174,224,248,.1);
+}
+body.winter .act:hover{
+  border-color:#8ed8ff;
+  box-shadow:0 10px 25px rgba(61,145,191,.16);
+}
+body.winter .mc{
+  background:linear-gradient(155deg,#102a42,#081827);
+  border-color:#315873;
+  box-shadow:0 30px 90px rgba(0,8,18,.7),inset 0 1px 0 rgba(230,250,255,.12);
+}
+body.winter .toast{
+  background:rgba(15,43,65,.96);
+  border-color:#315873;
+  box-shadow:0 15px 40px rgba(0,8,18,.45);
+}
+body.winter .tabs{
+  background:rgba(220,246,255,.08);
+}
+body.winter input[type=text],
+body.winter input[type=password],
+body.winter textarea,
+body.winter select{
+  background:#0d273e;
+  border-color:#315873;
+}
+body.winter input:focus,
+body.winter textarea:focus{
+  border-color:#8ed8ff;
+  box-shadow:0 0 0 3px rgba(142,216,255,.1);
+}
+body.winter .st.pending{color:#ffe29a}
+body.winter .st.approved{color:#a3f3c4}
+body.winter .st.rejected{color:#ffabb5}
+
+/* Снежные сугробы под кнопками */
+body.winter .pill,
+body.winter .chip,
+body.winter .ibtn,
+body.winter .qzb,
+body.winter .act,
+body.winter .plc:not(.new){
+  position:relative;
+}
+body.winter .pill{
+  overflow:visible;
+}
+body.winter .pill::after,
+body.winter .chip::after,
+body.winter .ibtn::after,
+body.winter .qzb::after,
+body.winter .act::after,
+body.winter .plc:not(.new)::after{
+  content:"";
+  position:absolute;
+  left:12%;
+  right:12%;
+  bottom:-3px;
+  height:7px;
+  border-radius:50% 50% 45% 45%;
+  background:linear-gradient(180deg,#f8fdff,#c9efff);
+  box-shadow:0 2px 5px rgba(137,205,235,.32),0 -1px 0 rgba(255,255,255,.8);
+  opacity:.88;
+  pointer-events:none;
+  z-index:2;
+}
+body.winter .pill:hover::after,
+body.winter .chip:hover::after,
+body.winter .ibtn:hover::after,
+body.winter .qzb:hover::after,
+body.winter .act:hover::after,
+body.winter .plc:not(.new):hover::after{
+  height:9px;
+  bottom:-5px;
+  opacity:1;
+}
+body.winter .card .cp,
+body.winter .hp,
+body.winter .play,
+body.winter .ibtn{
+  box-shadow:inset 0 -4px 0 rgba(215,242,255,.34),0 8px 22px rgba(0,12,24,.28);
+}
+body.winter .card .cp:hover,
+body.winter .hp:hover,
+body.winter .play:hover{
+  box-shadow:inset 0 -5px 0 rgba(240,252,255,.55),0 10px 28px rgba(0,12,24,.36);
+}
+
+/* Canvas со снегом */
+#winterSnow{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:99997;
+  overflow:hidden;
+}
+body:not(.winter) #winterSnow{
+  display:none;
+}
+
+/* Панель сети */
+.net-toolbar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:12px 0;
+}
+.net-search{
+  flex:1;
+  min-width:180px;
+  margin:0 !important;
+}
+.net-refresh{
+  flex:none;
+}
+.net-stats{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  margin-bottom:12px;
+}
+.net-stat{
+  padding:12px 8px;
+  border-radius:13px;
+  text-align:center;
+  background:rgba(139,216,255,.08);
+  border:1px solid rgba(139,216,255,.13);
+}
+.net-stat b{
+  display:block;
+  font:27px var(--hd);
+  color:#bceaff;
+}
+.net-stat span{
+  font-size:11px;
+  color:var(--dim);
+}
+.net-user{
+  display:grid;
+  grid-template-columns:12px minmax(100px,1fr) auto;
+  gap:10px;
+  align-items:center;
+  padding:10px;
+  margin-bottom:6px;
+  border-radius:12px;
+  background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.055);
+}
+.net-user:hover{
+  background:rgba(139,216,255,.075);
+}
+.net-dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#687785;
+  box-shadow:0 0 0 3px rgba(104,119,133,.12);
+}
+.net-user.online .net-dot{
+  background:#69e3a0;
+  box-shadow:0 0 0 3px rgba(105,227,160,.13),0 0 13px rgba(105,227,160,.65);
+}
+.net-user.away .net-dot{
+  background:#ffd16b;
+  box-shadow:0 0 0 3px rgba(255,209,107,.12);
+}
+.net-name{
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-weight:700;
+}
+.net-meta{
+  margin-top:2px;
+  color:var(--dim);
+  font-size:11px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.net-state{
+  color:var(--dim);
+  font-size:12px;
+  white-space:nowrap;
+}
+.net-user.online .net-state{color:#83eab3}
+.net-user.away .net-state{color:#ffd16b}
+.net-empty{
+  padding:28px 10px;
+  text-align:center;
+  color:var(--dim);
+}
+.net-privacy{
+  margin:9px 0 0;
+  color:var(--dim);
+  font-size:12px;
+}
+@media(max-width:560px){
+  .net-stats{grid-template-columns:1fr}
+  .net-user{grid-template-columns:12px minmax(90px,1fr)}
+  .net-state{grid-column:2;font-size:11px}
+}
+</style>
+<!-- WINTER_CSS_END -->
+
+
+<!-- AXIOMA_PRO_CSS_START -->
+<style id="axiomaProStyles">
+/* ================= Axioma Pro ================= */
+body.winter{
+  --bg:#061321;
+  --panel:#0a1d2e;
+  --panel2:#10283d;
+  --line:#28475d;
+  --text:#f2fbff;
+  --dim:#91afc1;
+  --a:#8ed8ff;
+  --b:#d8f3ff;
+  color-scheme:dark;
+  background:
+    radial-gradient(circle at 15% 10%,rgba(125,204,255,.13),transparent 34%),
+    radial-gradient(circle at 85% 85%,rgba(205,239,255,.1),transparent 30%),
+    linear-gradient(180deg,#05101c,#0a1b2c 55%,#06101b);
+}
+body.winter .panel{
+  background:linear-gradient(155deg,rgba(16,40,63,.97),rgba(7,20,34,.98));
+  box-shadow:inset 0 1px 0 rgba(226,248,255,.12),0 18px 42px rgba(0,0,0,.24);
+}
+body.winter main{
+  background:
+    radial-gradient(38% 48% at 18% 12%,rgba(135,217,255,.2),transparent),
+    radial-gradient(30% 42% at 84% 24%,rgba(221,246,255,.13),transparent),
+    linear-gradient(180deg,rgba(19,58,84,.88),var(--panel) 460px);
+}
+body.winter main::before{
+  background:
+    radial-gradient(32% 48% at 24% 30%,rgba(142,216,255,.2),transparent),
+    radial-gradient(28% 40% at 78% 20%,rgba(220,247,255,.13),transparent);
+}
+body.winter .bar{
+  background:linear-gradient(180deg,rgba(205,239,255,.09),transparent 65%),var(--panel);
+}
+body.winter .search{
+  background:rgba(221,245,255,.09);
+  border-color:rgba(217,244,255,.14);
+}
+body.winter .chip,
+body.winter .pill.sm{
+  background:rgba(213,241,255,.09);
+  border:1px solid rgba(219,246,255,.08);
+}
+body.winter .chip:hover,
+body.winter .pill.sm:hover{
+  background:rgba(213,241,255,.16);
+}
+body.winter .chip.on,
+body.winter .pill.on,
+body.winter .tabs button.on{
+  color:#092033;
+  background:linear-gradient(180deg,#f4fcff,#ccecff);
+  box-shadow:0 5px 15px rgba(101,191,235,.2);
+}
+body.winter .row:hover,
+body.winter .card:hover,
+body.winter .card.on,
+body.winter .q:hover{
+  background:rgba(150,220,255,.1);
+}
+body.winter .q,
+body.winter .kc,
+body.winter .plc,
+body.winter .act{
+  background:rgba(15,42,64,.88);
+  border-color:rgba(174,224,248,.1);
+}
+body.winter .mc{
+  background:linear-gradient(155deg,#102a42,#081827);
+  border-color:#315873;
+  box-shadow:0 30px 90px rgba(0,8,18,.7),inset 0 1px 0 rgba(230,250,255,.12);
+}
+body.winter .toast{
+  background:rgba(15,43,65,.96);
+  border-color:#315873;
+}
+body.winter input[type=text],
+body.winter input[type=password],
+body.winter textarea,
+body.winter select{
+  background:#0d273e;
+  border-color:#315873;
+}
+body.winter input:focus,
+body.winter textarea:focus{
+  border-color:#8ed8ff;
+  box-shadow:0 0 0 3px rgba(142,216,255,.1);
+}
+
+/* Иней и сугробы */
+body.winter .panel,
+body.winter .mc{
+  position:relative;
+}
+body.winter .panel::before,
+body.winter .mc::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  border-radius:inherit;
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.12),transparent 17%),
+    radial-gradient(circle at 14% 7%,rgba(255,255,255,.22) 0 1px,transparent 2px),
+    radial-gradient(circle at 82% 9%,rgba(255,255,255,.16) 0 1px,transparent 2px);
+  opacity:.55;
+  z-index:5;
+}
+body.winter .pill,
+body.winter .chip,
+body.winter .ibtn,
+body.winter .qzb,
+body.winter .act,
+body.winter .plc:not(.new){
+  position:relative;
+}
+body.winter .pill{overflow:visible}
+body.winter .pill::after,
+body.winter .chip::after,
+body.winter .ibtn::after,
+body.winter .qzb::after,
+body.winter .act::after,
+body.winter .plc:not(.new)::after{
+  content:"";
+  position:absolute;
+  left:12%;
+  right:12%;
+  bottom:-3px;
+  height:7px;
+  border-radius:50% 50% 45% 45%;
+  background:linear-gradient(180deg,#f8fdff,#c9efff);
+  box-shadow:0 2px 5px rgba(137,205,235,.32),0 -1px 0 rgba(255,255,255,.8);
+  opacity:.88;
+  pointer-events:none;
+  z-index:2;
+}
+body.winter .pill:hover::after,
+body.winter .chip:hover::after,
+body.winter .ibtn:hover::after,
+body.winter .qzb:hover::after,
+body.winter .act:hover::after,
+body.winter .plc:not(.new):hover::after{
+  height:9px;
+  bottom:-5px;
+  opacity:1;
+}
+body.winter .card .cp,
+body.winter .hp,
+body.winter .play,
+body.winter .ibtn{
+  box-shadow:inset 0 -4px 0 rgba(215,242,255,.34),0 8px 22px rgba(0,12,24,.28);
+}
+
+/* Светлая тема */
+body.light{
+  color-scheme:light;
+  --bg:#eaf3fa;
+  --panel:#f9fcff;
+  --panel2:#e8f1f8;
+  --line:#c9dbe8;
+  --text:#14283a;
+  --dim:#60788a;
+  --a:#1977a8;
+  --b:#d14f8c;
+}
+body.light .panel{
+  background:rgba(249,252,255,.94);
+  box-shadow:0 14px 36px rgba(36,68,93,.1);
+}
+body.light main{
+  background:linear-gradient(180deg,#cfe7f5,#f9fcff 440px);
+}
+body.light .search,
+body.light .chip,
+body.light .pill.sm,
+body.light .q,
+body.light .kc,
+body.light .plc,
+body.light .act{
+  background:rgba(255,255,255,.72);
+  border-color:rgba(47,91,121,.1);
+}
+body.light .chip.on,
+body.light .pill.on,
+body.light .tabs button.on{
+  color:#fff;
+  background:linear-gradient(135deg,#1977a8,#52b9df);
+}
+body.light .mc{
+  background:#f8fcff;
+  border-color:#c9dbe8;
+}
+body.light input[type=text],
+body.light input[type=password],
+body.light textarea,
+body.light select{
+  background:#fff;
+  border-color:#c9dbe8;
+  color:#14283a;
+}
+body.light .row:hover,
+body.light .card:hover,
+body.light .card.on,
+body.light .q:hover{
+  background:rgba(44,146,194,.1);
+}
+
+/* Компактный режим */
+body.compact{
+  font-size:14px;
+}
+body.compact .app{
+  grid-template-columns:270px 1fr;
+  grid-template-rows:1fr 74px;
+  gap:6px;
+  padding:6px;
+}
+body.compact .brand{padding:10px 15px 6px;font-size:18px}
+body.compact .lh{padding:7px 15px}
+body.compact .list{padding-left:4px;padding-right:4px}
+body.compact .row{padding:5px;border-radius:8px}
+body.compact .th{width:38px;height:38px}
+body.compact .th b{font-size:16px}
+body.compact .top{padding:9px 14px 5px}
+body.compact .scroll{padding:5px 14px 22px}
+body.compact h2{font-size:21px;margin:14px 0 10px}
+body.compact .waves{gap:9px}
+body.compact .wave{height:58px;padding:9px 12px}
+body.compact .wave strong{font-size:16px}
+body.compact .grid{gap:12px 11px;grid-template-columns:repeat(auto-fill,minmax(138px,1fr))}
+body.compact .card{padding:7px}
+body.compact .card .ct{margin-top:8px}
+body.compact .bcov{width:48px;height:48px}
+body.compact .play{width:40px;height:40px}
+body.compact .ib{width:34px;height:34px}
+body.compact .modal .mc{padding:20px}
+body.compact .hero{gap:18px;padding:12px 0 4px}
+body.compact .hcov{width:130px;height:130px}
+body.compact .hi h1{font-size:34px}
+body.compact .tr{grid-template-columns:38px 40px 1fr 65px 35px;gap:8px}
+body.compact .q{padding:7px 10px}
+body.compact .pill.sm{padding:6px 10px}
+@media(max-width:900px){
+  body.compact .app{
+    grid-template-columns:1fr;
+    grid-template-rows:1fr 100px;
+  }
+  body.compact .bar{
+    grid-template-columns:1fr auto;
+    gap:0 8px;
+    padding:5px 8px;
+  }
+  body.compact .bl,.bl .bt{display:none}
+  body.compact .mid{grid-column:1/-1}
+}
+
+/* Снег */
+#axiomaSnow{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:99997;
+}
+body:not(.winter) #axiomaSnow{display:none}
+
+/* Индикатор устройства */
+.device-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:5px 9px;
+  border-radius:99px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.08);
+  color:var(--dim);
+  font-size:11px;
+  white-space:nowrap;
+}
+body.light .device-badge{background:rgba(24,65,91,.06)}
+body.device-mobile .device-badge{color:#8ed8ff}
+body.device-tablet .device-badge{color:#ffce7a}
+
+/* Панель модератора: сеть, статистика, журнал, заметки */
+.pro-toolbar{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin:11px 0;
+}
+.pro-toolbar input{
+  flex:1;
+  min-width:160px;
+  margin:0 !important;
+}
+.pro-stats{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  margin-bottom:12px;
+}
+.pro-stat{
+  padding:12px 7px;
+  text-align:center;
+  border-radius:13px;
+  background:rgba(142,216,255,.08);
+  border:1px solid rgba(142,216,255,.13);
+}
+.pro-stat b{
+  display:block;
+  font:25px var(--hd);
+  color:#bceaff;
+}
+.pro-stat span{font-size:10px;color:var(--dim)}
+.pro-user{
+  display:grid;
+  grid-template-columns:11px minmax(120px,1fr) minmax(110px,auto) auto;
+  gap:9px;
+  align-items:center;
+  padding:9px;
+  margin-bottom:6px;
+  border-radius:12px;
+  background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.055);
+}
+.pro-user:hover{background:rgba(142,216,255,.075)}
+.pro-dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:#687785;
+}
+.pro-user.online .pro-dot{
+  background:#69e3a0;
+  box-shadow:0 0 12px rgba(105,227,160,.65);
+}
+.pro-user.away .pro-dot{background:#ffd16b}
+.pro-name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pro-meta{font-size:10px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pro-device{font-size:10px;color:#b9d8e8;white-space:nowrap}
+.pro-actions{display:flex;gap:5px}
+.pro-actions .pill{padding:5px 8px;font-size:11px}
+.pro-empty{padding:25px 10px;text-align:center;color:var(--dim)}
+.pro-note{
+  padding:10px;
+  margin-bottom:8px;
+  border-radius:11px;
+  background:rgba(255,255,255,.035);
+}
+.pro-note b{font-size:13px}
+.pro-note p{margin:5px 0;color:var(--dim);font-size:12px;white-space:pre-wrap}
+.pro-log{
+  padding:9px 10px;
+  margin-bottom:6px;
+  border-radius:10px;
+  background:rgba(255,255,255,.035);
+  font-size:12px;
+}
+.pro-log b{color:#9ddcff}
+.pro-log span{color:var(--dim)}
+.pro-bulk{
+  display:grid;
+  gap:6px;
+  max-height:310px;
+  overflow:auto;
+  margin:10px 0;
+}
+.pro-bulk label{
+  display:grid;
+  grid-template-columns:24px 1fr auto;
+  gap:7px;
+  align-items:center;
+  margin:0;
+  padding:8px;
+  border-radius:9px;
+  background:rgba(255,255,255,.04);
+  color:var(--text);
+}
+.pro-bulk small{color:var(--dim)}
+.pro-ranking{
+  display:grid;
+  gap:8px;
+  margin:12px 0;
+}
+.pro-ranking select{
+  width:100%;
+  margin:5px 0;
+}
+.pro-notification{
+  padding:10px;
+  margin-bottom:7px;
+  border-radius:11px;
+  background:rgba(142,216,255,.08);
+  border:1px solid rgba(142,216,255,.12);
+}
+.pro-notification b{display:block;font-size:13px}
+.pro-notification p{margin:4px 0 0;font-size:12px;color:var(--dim)}
+.pro-notification time{font-size:10px;color:var(--dim)}
+#rankBn{
+  position:relative;
+  z-index:31;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding:0 24px 4px;
+}
+#rankBn:empty{display:none}
+#rankBn .lbn{border-color:rgba(255,205,107,.38)}
+#notBell{position:relative}
+#notBell em{
+  position:absolute;
+  right:-4px;
+  top:-4px;
+  min-width:17px;
+  height:17px;
+  padding:0 4px;
+  display:grid;
+  place-items:center;
+  border-radius:99px;
+  background:#e84972;
+  color:#fff;
+  font:700 10px var(--ui);
+}
+@media(max-width:650px){
+  .pro-stats{grid-template-columns:repeat(2,1fr)}
+  .pro-user{grid-template-columns:11px 1fr}
+  .pro-device,.pro-actions{grid-column:2}
+  .device-badge{display:none}
+}
+</style>
+<!-- AXIOMA_PRO_CSS_END -->
+
 </head>
 <body>
 <div class="app" id="app">
@@ -1437,5 +2161,1486 @@ document.addEventListener("click",async e=>{
 });
 })();
 </script>
+
+<!-- WINTER_JS_START -->
+<script id="winterNetworkScript">
+(()=>{
+  const $=id=>document.getElementById(id);
+  const escText=value=>String(value==null?"":value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+
+  /* Переключатель зимней темы */
+  const winterStorageKey="axioma-winter";
+  let winterEnabled=true;
+  try{
+    winterEnabled=localStorage.getItem(winterStorageKey)!=="0";
+  }catch(error){}
+
+  function applyWinter(){
+    document.body.classList.toggle("winter",winterEnabled);
+    const button=$("winterB");
+    if(button){
+      button.textContent=winterEnabled?"❄️ Зимняя тема: вкл":"❄️ Зимняя тема: выкл";
+    }
+    if(winterEnabled)startSnow();
+    else stopSnow();
+  }
+
+  const settingsGroup=$("stApp");
+  if(settingsGroup){
+    settingsGroup.insertAdjacentHTML(
+      "beforeend",
+      '<button class="pill sm" id="winterB">❄️ Зимняя тема: вкл</button>'
+    );
+    $("winterB").onclick=()=>{
+      winterEnabled=!winterEnabled;
+      try{
+        localStorage.setItem(winterStorageKey,winterEnabled?"1":"0");
+      }catch(error){}
+      applyWinter();
+      if(typeof toast==="function"){
+        toast(winterEnabled?"❄️ Включена зимняя тема":"Зимняя тема выключена");
+      }
+    };
+  }
+
+  /* Снегопад */
+  const snowCanvas=document.createElement("canvas");
+  snowCanvas.id="winterSnow";
+  document.body.appendChild(snowCanvas);
+  const snowContext=snowCanvas.getContext("2d");
+  const reducedMotion=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  let snowWidth=0;
+  let snowHeight=0;
+  let snowParticles=[];
+  let snowFrame=0;
+  let snowRunning=false;
+  let snowLastTime=0;
+
+  function resizeSnow(){
+    const ratio=Math.min(devicePixelRatio||1,2);
+    snowWidth=innerWidth;
+    snowHeight=innerHeight;
+    snowCanvas.width=Math.max(1,Math.floor(snowWidth*ratio));
+    snowCanvas.height=Math.max(1,Math.floor(snowHeight*ratio));
+    snowContext.setTransform(ratio,0,0,ratio,0,0);
+    makeSnow();
+  }
+
+  function makeSnow(){
+    const count=reducedMotion?28:Math.min(150,Math.max(55,Math.floor((snowWidth*snowHeight)/13000)));
+    snowParticles=Array.from({length:count},()=>({
+      x:Math.random()*snowWidth,
+      y:Math.random()*snowHeight,
+      radius:.7+Math.random()*2.2,
+      speed:.35+Math.random()*1.25,
+      drift:(Math.random()-.5)*.35,
+      phase:Math.random()*Math.PI*2,
+      opacity:.28+Math.random()*.62,
+      depth:.3+Math.random()*.7
+    }));
+  }
+
+  function drawSnow(time){
+    if(!snowRunning)return;
+    const delta=snowLastTime?Math.min(.05,(time-snowLastTime)/1000):.016;
+    snowLastTime=time;
+    snowContext.clearRect(0,0,snowWidth,snowHeight);
+
+    for(const particle of snowParticles){
+      if(!reducedMotion){
+        particle.y+=particle.speed*particle.depth*delta*42;
+        particle.x+=particle.drift*delta*32+Math.sin(time/1200+particle.phase)*.25;
+        if(particle.y>snowHeight+8){
+          particle.y=-8;
+          particle.x=Math.random()*snowWidth;
+        }
+        if(particle.x>snowWidth+8)particle.x=-8;
+        if(particle.x<-8)particle.x=snowWidth+8;
+      }
+      const radius=particle.radius*particle.depth;
+      snowContext.beginPath();
+      snowContext.fillStyle="rgba(241,251,255,"+particle.opacity+")";
+      snowContext.shadowColor="rgba(204,240,255,.65)";
+      snowContext.shadowBlur=radius*2;
+      snowContext.arc(particle.x,particle.y,radius,0,Math.PI*2);
+      snowContext.fill();
+    }
+
+    snowContext.shadowBlur=0;
+    snowFrame=requestAnimationFrame(drawSnow);
+  }
+
+  function startSnow(){
+    if(snowRunning)return;
+    snowRunning=true;
+    snowLastTime=0;
+    resizeSnow();
+    snowFrame=requestAnimationFrame(drawSnow);
+  }
+
+  function stopSnow(){
+    snowRunning=false;
+    cancelAnimationFrame(snowFrame);
+    snowContext.clearRect(0,0,snowWidth,snowHeight);
+  }
+
+  addEventListener("resize",resizeSnow);
+  applyWinter();
+
+  /* Presence пользователя */
+  let presenceTimer=null;
+  let lastActivityAt=Date.now();
+  let previousPresenceUid=null;
+
+  function presenceState(){
+    return Date.now()-lastActivityAt>180000?"away":"online";
+  }
+
+  function markActivity(){
+    lastActivityAt=Date.now();
+  }
+
+  async function writePresence(state){
+    if(!me||!db)return;
+    try{
+      await db.collection("presence").doc(me.uid).set({
+        state,
+        at:Date.now(),
+        agent:String(navigator.userAgent||"").slice(0,150)
+      },{merge:true});
+    }catch(error){
+      console.warn("Presence update failed",error);
+    }
+  }
+
+  function startPresence(){
+    stopPresence();
+    if(!me||!db)return;
+    lastActivityAt=Date.now();
+    writePresence("online");
+    presenceTimer=setInterval(()=>{
+      writePresence(presenceState());
+    },25000);
+  }
+
+  function stopPresence(){
+    if(presenceTimer){
+      clearInterval(presenceTimer);
+      presenceTimer=null;
+    }
+  }
+
+  ["pointerdown","keydown","touchstart","mousemove"].forEach(eventName=>{
+    addEventListener(eventName,markActivity,{passive:true});
+  });
+
+  document.addEventListener("visibilitychange",()=>{
+    if(!me)return;
+    if(document.hidden){
+      writePresence("away");
+    }else{
+      markActivity();
+      writePresence("online");
+    }
+  });
+
+  async function markOffline(){
+    if(!me||!db)return;
+    try{
+      await db.collection("presence").doc(me.uid).set({
+        state:"offline",
+        at:Date.now(),
+        agent:String(navigator.userAgent||"").slice(0,150)
+      },{merge:true});
+    }catch(error){}
+  }
+
+  addEventListener("pagehide",()=>{
+    stopPresence();
+    markOffline();
+  });
+
+  if(typeof auth!=="undefined"&&auth){
+    auth.onAuthStateChanged(user=>{
+      if(previousPresenceUid&&previousPresenceUid!==(user&&user.uid)&&db){
+        db.collection("presence").doc(previousPresenceUid).set({
+          state:"offline",
+          at:Date.now(),
+          agent:String(navigator.userAgent||"").slice(0,150)
+        },{merge:true}).catch(()=>{});
+      }
+      previousPresenceUid=user?user.uid:null;
+      if(user){
+        setTimeout(startPresence,500);
+      }else{
+        stopPresence();
+      }
+    });
+  }
+
+  /* Вкладка "Сеть" в панели модератора */
+  const moderatorPanel=$("mpM");
+  if(moderatorPanel){
+    const tabs=$("mpT");
+    const liveSection=$("mp-live");
+
+    if(tabs&&liveSection&&!$("mp-network")){
+      const networkButton=document.createElement("button");
+      networkButton.dataset.t="network";
+      networkButton.innerHTML="🟢 Сеть";
+      tabs.appendChild(networkButton);
+
+      const networkSection=document.createElement("div");
+      networkSection.className="mps";
+      networkSection.id="mp-network";
+      networkSection.innerHTML=
+        '<div class="net-toolbar">'+
+          '<input type="text" class="net-search" id="netSearch" maxlength="80" placeholder="Поиск по имени или UID…" autocomplete="off">'+
+          '<button class="pill sm net-refresh" id="netRefresh">⟳ Обновить</button>'+
+        '</div>'+
+        '<div class="net-stats">'+
+          '<div class="net-stat"><b id="netOnline">0</b><span>сейчас в сети</span></div>'+
+          '<div class="net-stat"><b id="netAway">0</b><span>отошли</span></div>'+
+          '<div class="net-stat"><b id="netTotal">0</b><span>зарегистрированы</span></div>'+
+        '</div>'+
+        '<div id="netUsers"><div class="net-empty">Загрузка…</div></div>'+
+        '<p class="net-privacy">Данные доступны только модераторам. Пользователи видят только свой собственный статус.</p>';
+      liveSection.insertAdjacentElement("afterend",networkSection);
+
+      $("netRefresh").onclick=()=>loadNetworkUsers();
+      $("netSearch").oninput=()=>paintNetworkUsers();
+
+      document.addEventListener("click",event=>{
+        const button=event.target.closest("#mpT [data-t]");
+        if(button&&button.dataset.t==="network"){
+          loadNetworkUsers();
+        }
+      });
+    }
+  }
+
+  let networkUsers=[];
+  let networkPresence=new Map();
+  let networkLoading=false;
+
+  function registrationDate(value){
+    let date=null;
+    if(value&&typeof value.toMillis==="function"){
+      date=value.toDate();
+    }else if(value&&typeof value.toDate==="function"){
+      date=value.toDate();
+    }else if(typeof value==="number"){
+      date=new Date(value);
+    }else if(value){
+      date=new Date(value);
+    }
+    if(!date||Number.isNaN(date.getTime()))return "дата неизвестна";
+    return date.toLocaleDateString("ru-RU",{
+      day:"2-digit",
+      month:"short",
+      year:"numeric"
+    });
+  }
+
+  async function loadNetworkUsers(){
+    if(networkLoading||!db||!isMod)return;
+    networkLoading=true;
+    const list=$("netUsers");
+    if(list)list.innerHTML='<div class="net-empty">Обновляем данные…</div>';
+
+    try{
+      const results=await Promise.all([
+        db.collection("users").get(),
+        db.collection("presence").get()
+      ]);
+
+      const usersSnapshot=results[0];
+      const presenceSnapshot=results[1];
+
+      networkUsers=usersSnapshot.docs.map(document=>{
+        const data=document.data();
+        return {
+          uid:document.id,
+          name:data.name||"Без имени",
+          createdAt:data.createdAt||null
+        };
+      });
+
+      networkPresence=new Map();
+      presenceSnapshot.docs.forEach(document=>{
+        const data=document.data();
+        networkPresence.set(document.id,{
+          state:data.state||"offline",
+          at:Number(data.at)||0,
+          agent:data.agent||""
+        });
+      });
+
+      paintNetworkUsers();
+    }catch(error){
+      console.warn("Network users load failed",error);
+      if(list){
+        list.innerHTML=
+          '<div class="net-empty">Не удалось загрузить сеть.<br><small>'+
+          escText(error.code||error.message)+
+          '</small></div>';
+      }
+    }finally{
+      networkLoading=false;
+    }
+  }
+
+  function presenceInfo(uid){
+    const presence=networkPresence.get(uid);
+    const age=presence?Date.now()-presence.at:Infinity;
+
+    if(presence&&presence.state!=="offline"&&age<65000){
+      return {kind:"online",label:"в сети"};
+    }
+    if(presence&&presence.state!=="offline"&&age<180000){
+      return {kind:"away",label:"отошёл"};
+    }
+    return {kind:"offline",label:"не в сети"};
+  }
+
+  function paintNetworkUsers(){
+    const list=$("netUsers");
+    if(!list)return;
+
+    const query=String($("netSearch")?.value||"").trim().toLowerCase();
+    const rows=networkUsers
+      .map(user=>({...user,presence:presenceInfo(user.uid)}))
+      .filter(user=>{
+        if(!query)return true;
+        return user.name.toLowerCase().includes(query)||user.uid.toLowerCase().includes(query);
+      })
+      .sort((a,b)=>{
+        const priority={online:0,away:1,offline:2};
+        const difference=priority[a.presence.kind]-priority[b.presence.kind];
+        if(difference!==0)return difference;
+        return a.name.localeCompare(b.name,"ru");
+      });
+
+    const online=networkUsers.filter(user=>presenceInfo(user.uid).kind==="online").length;
+    const away=networkUsers.filter(user=>presenceInfo(user.uid).kind==="away").length;
+
+    if($("netOnline"))$("netOnline").textContent=online;
+    if($("netAway"))$("netAway").textContent=away;
+    if($("netTotal"))$("netTotal").textContent=networkUsers.length;
+
+    list.innerHTML=rows.length?rows.map(user=>
+      '<div class="net-user '+user.presence.kind+'">'+
+        '<span class="net-dot"></span>'+
+        '<div>'+
+          '<div class="net-name">'+escText(user.name)+'</div>'+
+          '<div class="net-meta" title="UID: '+escText(user.uid)+'">UID: '+escText(user.uid)+' · '+escText(registrationDate(user.createdAt))+'</div>'+
+        '</div>'+
+        '<div class="net-state">'+escText(user.presence.label)+'</div>'+
+      '</div>'
+    ).join(""):'<div class="net-empty">Никого не найдено</div>';
+  }
+
+  setInterval(()=>{
+    const panel=$("mpM");
+    if(panel&&!panel.hidden&&isMod){
+      loadNetworkUsers();
+    }
+  },10000);
+})();
+</script>
+<!-- WINTER_JS_END -->
+
+
+<!-- AXIOMA_PRO_JS_START -->
+<script id="axiomaProScript">
+(()=>{
+  "use strict";
+
+  const $=id=>document.getElementById(id);
+  const escText=value=>String(value==null?"":value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+  const safeDate=value=>{
+    let date=null;
+    if(value&&typeof value.toDate==="function")date=value.toDate();
+    else if(value&&typeof value.toMillis==="function")date=new Date(value.toMillis());
+    else if(typeof value==="number")date=new Date(value);
+    else if(value)date=new Date(value);
+    if(!date||Number.isNaN(date.getTime()))return "неизвестно";
+    return date.toLocaleString("ru-RU",{
+      day:"2-digit",
+      month:"short",
+      year:"numeric",
+      hour:"2-digit",
+      minute:"2-digit"
+    });
+  };
+
+  /* ================= Определение устройства ================= */
+  function detectDevice(){
+    const ua=navigator.userAgent||"";
+    const maxTouch=Number(navigator.maxTouchPoints||0);
+    const coarse=matchMedia("(pointer:coarse)").matches;
+    const touch="ontouchstart" in window||maxTouch>0;
+    const width=Math.min(screen.width||innerWidth,innerWidth);
+    const height=Math.min(screen.height||innerHeight,innerHeight);
+    const small=Math.min(width,height);
+    const large=Math.max(width,height);
+    const iPad=/iPad|Macintosh.*Safari/i.test(ua)&&maxTouch>1;
+    const iPhone=/iPhone|iPod/i.test(ua);
+    const android=/Android/i.test(ua);
+    const mobileUA=/Mobile|Android|iPhone|iPod|Windows Phone/i.test(ua);
+    const tabletUA=/iPad|Tablet|Silk|PlayBook/i.test(ua);
+    let kind="desktop";
+    if(iPad||tabletUA||(android&&!mobileUA)||(touch&&coarse&&large>=650&&small>=450)){
+      kind="tablet";
+    }else if(iPhone||android&&mobileUA||(touch&&coarse&&small<700)){
+      kind="mobile";
+    }else if(coarse&&large<=1000){
+      kind="mobile";
+    }
+
+    let os="Неизвестная ОС";
+    if(/Windows/i.test(ua))os="Windows";
+    else if(/Android/i.test(ua))os="Android";
+    else if(/iPhone|iPad|iPod/i.test(ua))os=iPad?"iPadOS":"iOS";
+    else if(/Mac OS X|Macintosh/i.test(ua))os="macOS";
+    else if(/Linux/i.test(ua))os="Linux";
+    else if(/CrOS/i.test(ua))os="ChromeOS";
+
+    let browser="Неизвестный браузер";
+    if(/Edg//i.test(ua))browser="Edge";
+    else if(/OPR/|Opera/i.test(ua))browser="Opera";
+    else if(/Firefox//i.test(ua))browser="Firefox";
+    else if(/Chrome//i.test(ua))browser="Chrome";
+    else if(/Safari//i.test(ua))browser="Safari";
+
+    const labels={mobile:"Телефон",tablet:"Планшет",desktop:"Компьютер"};
+    return {
+      kind,
+      label:labels[kind],
+      os,
+      browser,
+      touch,
+      maxTouch,
+      viewport:width+"×"+height,
+      agent:ua.slice(0,180)
+    };
+  }
+
+  const device=detectDevice();
+  document.body.classList.remove("device-mobile","device-tablet","device-desktop");
+  document.body.classList.add("device-"+device.kind);
+
+  /* ================= Темы ================= */
+  const themeState={
+    winter:localStorage.getItem("axioma-theme-winter")!=="0",
+    light:localStorage.getItem("axioma-theme-light")==="1",
+    compact:localStorage.getItem("axioma-theme-compact")==="1"
+  };
+
+  function applyThemes(){
+    document.body.classList.toggle("winter",themeState.winter&&!themeState.light);
+    document.body.classList.toggle("light",themeState.light);
+    document.body.classList.toggle("compact",themeState.compact);
+    const wb=$("proWinter");
+    const lb=$("proLight");
+    const cb=$("proCompact");
+    if(wb)wb.textContent=(themeState.winter?"❄️ Зима: вкл":"❄️ Зима: выкл");
+    if(lb)lb.textContent=(themeState.light?"☀️ Светлая: вкл":"☀️ Светлая: выкл");
+    if(cb)cb.textContent=(themeState.compact?"📱 Компактный: вкл":"📱 Компактный: выкл");
+    themeState.winter?startSnow():stopSnow();
+  }
+
+  const settingsGroup=$("stApp");
+  if(settingsGroup){
+    settingsGroup.insertAdjacentHTML(
+      "beforeend",
+      '<button class="pill sm" id="proWinter">❄️ Зима: вкл</button>'+
+      '<button class="pill sm" id="proLight">☀️ Светлая: выкл</button>'+
+      '<button class="pill sm" id="proCompact">📱 Компактный: выкл</button>'
+    );
+    $("proWinter").onclick=()=>{
+      themeState.winter=!themeState.winter;
+      localStorage.setItem("axioma-theme-winter",themeState.winter?"1":"0");
+      applyThemes();
+    };
+    $("proLight").onclick=()=>{
+      themeState.light=!themeState.light;
+      localStorage.setItem("axioma-theme-light",themeState.light?"1":"0");
+      applyThemes();
+    };
+    $("proCompact").onclick=()=>{
+      themeState.compact=!themeState.compact;
+      localStorage.setItem("axioma-theme-compact",themeState.compact?"1":"0");
+      applyThemes();
+    };
+  }
+
+  /* ================= Снег и зимние частицы ================= */
+  const snowCanvas=document.createElement("canvas");
+  snowCanvas.id="axiomaSnow";
+  document.body.appendChild(snowCanvas);
+  const snowContext=snowCanvas.getContext("2d");
+  const reducedMotion=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  let snowWidth=0,snowHeight=0,snowParticles=[],snowFrame=0,snowRunning=false,snowLast=0;
+
+  function resizeSnow(){
+    const ratio=Math.min(devicePixelRatio||1,2);
+    snowWidth=innerWidth;
+    snowHeight=innerHeight;
+    snowCanvas.width=Math.max(1,Math.floor(snowWidth*ratio));
+    snowCanvas.height=Math.max(1,Math.floor(snowHeight*ratio));
+    snowContext.setTransform(ratio,0,0,ratio,0,0);
+    const count=reducedMotion?25:Math.min(145,Math.max(50,Math.floor(snowWidth*snowHeight/13500)));
+    snowParticles=Array.from({length:count},()=>({
+      x:Math.random()*snowWidth,
+      y:Math.random()*snowHeight,
+      r:.7+Math.random()*2.2,
+      speed:.3+Math.random()*1.2,
+      drift:(Math.random()-.5)*.35,
+      phase:Math.random()*Math.PI*2,
+      opacity:.28+Math.random()*.65,
+      depth:.3+Math.random()*.7
+    }));
+  }
+
+  function drawSnow(time){
+    if(!snowRunning)return;
+    const dt=snowLast?Math.min(.05,(time-snowLast)/1000):.016;
+    snowLast=time;
+    snowContext.clearRect(0,0,snowWidth,snowHeight);
+    for(const p of snowParticles){
+      if(!reducedMotion){
+        p.y+=p.speed*p.depth*dt*42;
+        p.x+=p.drift*dt*30+Math.sin(time/1200+p.phase)*.25;
+        if(p.y>snowHeight+8){p.y=-8;p.x=Math.random()*snowWidth}
+        if(p.x>snowWidth+8)p.x=-8;
+        if(p.x<-8)p.x=snowWidth+8;
+      }
+      const r=p.r*p.depth;
+      snowContext.beginPath();
+      snowContext.fillStyle="rgba(241,251,255,"+p.opacity+")";
+      snowContext.shadowColor="rgba(204,240,255,.65)";
+      snowContext.shadowBlur=r*2;
+      snowContext.arc(p.x,p.y,r,0,Math.PI*2);
+      snowContext.fill();
+    }
+    snowContext.shadowBlur=0;
+    snowFrame=requestAnimationFrame(drawSnow);
+  }
+
+  function startSnow(){
+    if(snowRunning)return;
+    snowRunning=true;
+    snowLast=0;
+    resizeSnow();
+    snowFrame=requestAnimationFrame(drawSnow);
+  }
+  function stopSnow(){
+    snowRunning=false;
+    cancelAnimationFrame(snowFrame);
+    snowContext.clearRect(0,0,snowWidth,snowHeight);
+  }
+  addEventListener("resize",resizeSnow);
+
+  /* Значок устройства в шапке */
+  const who=$("hello")&&$("hello").parentElement;
+  if(who){
+    const badge=document.createElement("span");
+    badge.className="device-badge";
+    badge.id="proDeviceBadge";
+    badge.title=device.os+" · "+device.browser+" · "+device.viewport;
+    badge.textContent=(device.kind==="mobile"?"📱":device.kind==="tablet"?"📲":"🖥️")+" "+device.label;
+    who.insertBefore(badge,$("hello"));
+  }
+
+  /* ================= Presence и текущая музыка ================= */
+  let presenceTimer=null;
+  let lastActivity=Date.now();
+  let previousPresenceUid=null;
+  let lastPresenceTrack="";
+  let presenceUnsubs=[];
+
+  function currentTrackInfo(){
+    const t=typeof tracks!=="undefined"?tracks[cur]:null;
+    if(!t)return {id:"",name:"",artist:""};
+    return {
+      id:String(t.id||""),
+      name:String(t.name||"").slice(0,140),
+      artist:String(t.artist||"").slice(0,100)
+    };
+  }
+
+  async function writePresence(state){
+    if(!me||!db)return;
+    const track=currentTrackInfo();
+    try{
+      await db.collection("presence").doc(me.uid).set({
+        state,
+        at:Date.now(),
+        agent:device.agent,
+        device:device.label,
+        os:device.os,
+        browser:device.browser,
+        viewport:device.viewport,
+        track:track.id,
+        trackName:track.name,
+        artist:track.artist
+      },{merge:true});
+    }catch(error){
+      console.warn("Presence update failed",error);
+    }
+  }
+
+  function presenceState(){
+    return Date.now()-lastActivity>180000?"away":"online";
+  }
+
+  function startPresence(){
+    stopPresence();
+    if(!me||!db)return;
+    lastActivity=Date.now();
+    writePresence("online");
+    presenceTimer=setInterval(()=>writePresence(presenceState()),15000);
+  }
+
+  function stopPresence(){
+    if(presenceTimer){
+      clearInterval(presenceTimer);
+      presenceTimer=null;
+    }
+  }
+
+  async function markOffline(){
+    if(!me||!db)return;
+    try{
+      await db.collection("presence").doc(me.uid).set({
+        state:"offline",
+        at:Date.now(),
+        track:"",
+        trackName:"",
+        artist:""
+      },{merge:true});
+    }catch(error){}
+  }
+
+  ["pointerdown","keydown","touchstart","mousemove"].forEach(name=>{
+    addEventListener(name,()=>{lastActivity=Date.now()},{passive:true});
+  });
+
+  document.addEventListener("visibilitychange",()=>{
+    if(!me)return;
+    if(document.hidden)writePresence("away");
+    else{
+      lastActivity=Date.now();
+      writePresence("online");
+    }
+  });
+
+  addEventListener("pagehide",()=>{
+    stopPresence();
+    markOffline();
+  });
+
+  setInterval(()=>{
+    const track=currentTrackInfo();
+    if(me&&track.id!==lastPresenceTrack){
+      lastPresenceTrack=track.id;
+      writePresence(presenceState());
+    }
+  },1000);
+
+  if(typeof auth!=="undefined"&&auth){
+    auth.onAuthStateChanged(user=>{
+      if(previousPresenceUid&&previousPresenceUid!==(user&&user.uid)&&db){
+        db.collection("presence").doc(previousPresenceUid).set({
+          state:"offline",
+          at:Date.now(),
+          track:"",
+          trackName:"",
+          artist:""
+        },{merge:true}).catch(()=>{});
+      }
+      previousPresenceUid=user?user.uid:null;
+      if(user)setTimeout(startPresence,600);
+      else stopPresence();
+    });
+  }
+
+  /* ================= Уведомления ================= */
+  let notificationUnsub=null;
+  let unreadNotifications=0;
+
+  function notificationTime(value){
+    return safeDate(value);
+  }
+
+  function setupNotifications(){
+    if(!db)return;
+    if(notificationUnsub){
+      notificationUnsub();
+      notificationUnsub=null;
+    }
+    notificationUnsub=db.collection("notifications")
+      .where("recipient","==",me.uid)
+      .orderBy("createdAt","desc")
+      .limit(40)
+      .onSnapshot(snapshot=>{
+        const list=snapshot.docs.map(doc=>({id:doc.id,...doc.data()}));
+        unreadNotifications=list.filter(item=>!item.read).length;
+        const badge=$("notBell")&&$("notBell").querySelector("em");
+        if(badge){
+          badge.textContent=unreadNotifications||"";
+          badge.style.display=unreadNotifications?"grid":"none";
+        }
+        const box=$("notList");
+        if(!box)return;
+        box.innerHTML=list.length?list.map(item=>
+          '<div class="pro-notification"><b>'+escText(item.title||"Уведомление")+'</b>'+
+          '<p>'+escText(item.text||"")+'</p><time>'+escText(notificationTime(item.createdAt))+'</time></div>'
+        ).join(""):'<div class="pro-empty">Новых уведомлений нет</div>';
+      },()=>{});
+  }
+
+  async function notifyUser(recipient,title,text,type){
+    if(!db||!recipient)return;
+    try{
+      await db.collection("notifications").add({
+        recipient,
+        uid:me&&me.uid||"moderator",
+        title:String(title).slice(0,100),
+        text:String(text).slice(0,300),
+        type:type||"info",
+        read:false,
+        createdAt:firebase.firestore.FieldValue.serverTimestamp()
+      });
+    }catch(error){}
+  }
+
+  const header=$("main")&&$("main").querySelector(".top");
+  if(header){
+    const bell=document.createElement("button");
+    bell.className="ibtn";
+    bell.id="notBell";
+    bell.title="Уведомления";
+    bell.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><em style="display:none">0</em>';
+    header.querySelector(".who").appendChild(bell);
+    bell.onclick=()=>{
+      $("notM").hidden=false;
+      db.collection("notifications").where("recipient","==",me.uid).where("read","==",false).limit(50).get().then(s=>{
+        const batch=db.batch();
+        s.docs.forEach(doc=>batch.update(doc.ref,{read:true}));
+        return batch.commit();
+      }).catch(()=>{});
+    };
+  }
+
+  document.body.insertAdjacentHTML("beforeend",
+    '<div class="modal" id="notM" hidden><div class="mc"><h3>🔔 Уведомления</h3><div id="notList"></div><div class="mb"><button class="pill" data-close>Закрыть</button></div></div></div>'
+  );
+
+  /* ================= Панель модератора Pro ================= */
+  const tabs=$("mpT");
+  const liveSection=$("mp-live");
+
+  if(tabs&&liveSection){
+    const sections=[
+      ["network","🟢 Сеть"],
+      ["stats","📊 Статистика"],
+      ["bulk","☑️ Массовая модерация"],
+      ["audit","🧾 Журнал"],
+      ["notes","🗒 Заметки"],
+      ["tools","🛠 Инструменты"]
+    ];
+
+    sections.forEach(([id,label])=>{
+      const button=document.createElement("button");
+      button.dataset.t=id;
+      button.textContent=label;
+      tabs.appendChild(button);
+
+      const section=document.createElement("div");
+      section.className="mps";
+      section.id="mp-"+id;
+      section.innerHTML='<div class="pro-empty">Загрузка…</div>';
+      liveSection.insertAdjacentElement("afterend",section);
+    });
+
+    tabs.addEventListener("click",event=>{
+      const button=event.target.closest("button[data-t]");
+      if(!button)return;
+      if(button.dataset.t==="network")loadNetwork();
+      if(button.dataset.t==="stats")loadStats();
+      if(button.dataset.t==="bulk")loadBulk();
+      if(button.dataset.t==="audit")loadAudit();
+      if(button.dataset.t==="notes")loadNotes();
+      if(button.dataset.t==="tools")loadTools();
+    });
+  }
+
+  let networkUsers=[],networkPresence=new Map(),networkSongs=[],networkBans=new Map(),networkNotes=new Map();
+
+  function presenceInfo(uid){
+    const item=networkPresence.get(uid);
+    const age=item?Date.now()-Number(item.at||0):Infinity;
+    if(item&&item.state!=="offline"&&age<55000)return {kind:"online",label:"в сети"};
+    if(item&&item.state!=="offline"&&age<180000)return {kind:"away",label:"отошёл"};
+    return {kind:"offline",label:"не в сети"};
+  }
+
+  async function loadNetwork(){
+    const box=$("mp-network");
+    if(!box||!db||!isMod)return;
+    box.innerHTML='<div class="pro-toolbar"><input type="text" id="proNetSearch" placeholder="Поиск по имени, UID, устройству или песне…"><button class="pill sm" id="proNetRefresh">⟳ Обновить</button></div><div class="pro-empty">Обновляем данные…</div>';
+    try{
+      const results=await Promise.all([
+        db.collection("users").get(),
+        db.collection("presence").get(),
+        db.collection("bans").get(),
+        db.collection("notes").get(),
+        db.collection("songs").get()
+      ]);
+      networkUsers=results[0].docs.map(doc=>({id:doc.id,...doc.data()}));
+      networkPresence=new Map(results[1].docs.map(doc=>[doc.id,doc.data()]));
+      networkBans=new Map(results[2].docs.map(doc=>[doc.id,doc.data()]));
+      networkNotes=new Map(results[3].docs.map(doc=>[doc.id,doc.data()]));
+      networkSongs=results[4].docs.map(doc=>({id:doc.id,...doc.data()}));
+      paintNetwork();
+    }catch(error){
+      box.innerHTML='<div class="pro-empty">Не удалось загрузить сеть: '+escText(error.code||error.message)+'</div>';
+    }
+  }
+
+  function paintNetwork(){
+    const box=$("mp-network");
+    if(!box)return;
+    const query=String($("proNetSearch")?.value||"").trim().toLowerCase();
+    const rows=networkUsers.map(user=>{
+      const presence=networkPresence.get(user.id)||{};
+      const ban=networkBans.get(user.id)||null;
+      const songs=networkSongs.filter(song=>song.authorUid===user.id);
+      return {
+        user,
+        presence,
+        ban,
+        state:presenceInfo(user.id),
+        device:presence.device||"Неизвестно",
+        os:presence.os||"",
+        browser:presence.browser||"",
+        track:presence.trackName||"Ничего не играет",
+        artist:presence.artist||"",
+        songCount:songs.length
+      };
+    }).filter(row=>{
+      if(!query)return true;
+      return [
+        row.user.name,
+        row.user.id,
+        row.device,
+        row.os,
+        row.browser,
+        row.track,
+        row.artist
+      ].join(" ").toLowerCase().includes(query);
+    }).sort((a,b)=>{
+      const order={online:0,away:1,offline:2};
+      return order[a.state.kind]-order[b.state.kind]||String(a.user.name).localeCompare(String(b.user.name),"ru");
+    });
+
+    const online=networkUsers.filter(user=>presenceInfo(user.id).kind==="online").length;
+    const away=networkUsers.filter(user=>presenceInfo(user.id).kind==="away").length;
+
+    box.innerHTML=
+      '<div class="pro-toolbar"><input type="text" id="proNetSearch" placeholder="Поиск по имени, UID, устройству или песне…"><button class="pill sm" id="proNetRefresh">⟳ Обновить</button></div>'+
+      '<div class="pro-stats">'+
+        '<div class="pro-stat"><b>'+online+'</b><span>в сети</span></div>'+
+        '<div class="pro-stat"><b>'+away+'</b><span>отошли</span></div>'+
+        '<div class="pro-stat"><b>'+networkUsers.length+'</b><span>зарегистрированы</span></div>'+
+        '<div class="pro-stat"><b>'+networkBans.size+'</b><span>в бане</span></div>'+
+      '</div>'+
+      (rows.length?rows.map(row=>
+        '<div class="pro-user '+row.state.kind+'">'+
+          '<span class="pro-dot"></span>'+
+          '<div><div class="pro-name">'+escText(row.user.name||"Без имени")+(row.ban?' <span style="color:#ff8998">🚫</span>':'')+'</div>'+
+          '<div class="pro-meta">UID: '+escText(row.user.id)+' · '+escText(safeDate(row.user.createdAt))+' · песен: '+row.songCount+'</div>'+
+          '<div class="pro-meta">▶ '+escText(row.track)+(row.artist?" — "+escText(row.artist):"")+'</div></div>'+
+          '<div class="pro-device">'+escText(row.device)+(row.os?" · "+escText(row.os):"")+(row.browser?" · "+escText(row.browser):"")+'</div>'+
+          '<div class="pro-actions">'+
+            '<button class="pill sm" data-pro-note="'+escText(row.user.id)+'">🗒</button>'+
+            '<button class="pill sm" data-pro-ban="'+escText(row.user.id)+'">'+(row.ban?"Разбан":"Бан")+'</button>'+
+          '</div>'+
+        '</div>'
+      ).join(""):'<div class="pro-empty">Никого не найдено</div>')+
+      '<div class="pro-empty" style="font-size:11px">Устройство и текущая музыка видны только модератору.</div>';
+
+    $("proNetRefresh").onclick=loadNetwork;
+    $("proNetSearch").oninput=paintNetwork;
+  }
+
+  async function loadStats(){
+    const box=$("mp-stats");
+    if(!box||!db||!isMod)return;
+    box.innerHTML='<div class="pro-empty">Считаем…</div>';
+    try{
+      const [users,songs,reports,feedback,presence]=await Promise.all([
+        db.collection("users").get(),
+        db.collection("songs").get(),
+        db.collection("reports").get(),
+        db.collection("feedback").get(),
+        db.collection("presence").get()
+      ]);
+      const now=Date.now();
+      const day=now-86400000;
+      const week=now-7*86400000;
+      const usersArr=users.docs.map(doc=>doc.data());
+      const songsArr=songs.docs.map(doc=>doc.data());
+      const created=d=>d&&d.createdAt&&d.createdAt.toMillis?d.createdAt.toMillis():0;
+      const newDay=usersArr.filter(user=>created(user)>=day).length;
+      const newWeek=usersArr.filter(user=>created(user)>=week).length;
+      const pending=songsArr.filter(song=>song.status==="pending").length;
+      const approved=songsArr.filter(song=>song.status==="approved").length;
+      const online=presence.docs.filter(doc=>{
+        const data=doc.data();
+        return data.state!=="offline"&&Number(data.at||0)>now-60000;
+      }).length;
+      const authors=new Map();
+      songsArr.filter(song=>song.status==="approved").forEach(song=>{
+        authors.set(song.authorName,(authors.get(song.authorName)||0)+1);
+      });
+      const top=[...authors.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5);
+
+      box.innerHTML=
+        '<div class="pro-stats">'+
+          '<div class="pro-stat"><b>'+users.size+'</b><span>всего аккаунтов</span></div>'+
+          '<div class="pro-stat"><b>'+newDay+'</b><span>за сегодня</span></div>'+
+          '<div class="pro-stat"><b>'+newWeek+'</b><span>за неделю</span></div>'+
+          '<div class="pro-stat"><b>'+online+'</b><span>сейчас в сети</span></div>'+
+          '<div class="pro-stat"><b>'+pending+'</b><span>ждут проверки</span></div>'+
+          '<div class="pro-stat"><b>'+approved+'</b><span>одобрено песен</span></div>'+
+          '<div class="pro-stat"><b>'+reports.size+'</b><span>жалоб</span></div>'+
+          '<div class="pro-stat"><b>'+feedback.size+'</b><span>отзывов</span></div>'+
+        '</div>'+
+        '<h4 style="margin-top:16px">Топ авторов</h4>'+
+        (top.length?top.map((row,index)=>'<div class="pro-log"><b>#'+(index+1)+' '+escText(row[0])+'</b><span> — '+row[1]+' песен</span></div>').join(""):'<div class="pro-empty">Данных пока нет</div>');
+    }catch(error){
+      box.innerHTML='<div class="pro-empty">'+escText(error.code||error.message)+'</div>';
+    }
+  }
+
+  async function loadBulk(){
+    const box=$("mp-bulk");
+    if(!box||!db||!isMod)return;
+    box.innerHTML='<div class="pro-empty">Загружаем очередь…</div>';
+    try{
+      const snapshot=await db.collection("songs").where("status","==","pending").get();
+      const songs=snapshot.docs.map(doc=>({id:doc.id,...doc.data()}));
+      box.innerHTML=
+        '<div class="pro-toolbar"><input type="text" id="proBulkSearch" placeholder="Поиск по названию или автору…"><button class="pill sm" id="proBulkAll">Выбрать все</button></div>'+
+        '<div class="pro-bulk" id="proBulkList">'+
+          (songs.length?songs.map(song=>
+            '<label><input type="checkbox" data-bulk-id="'+escText(song.id)+'"><span>'+escText(song.title||"Без названия")+'<small>'+escText(song.authorName||"Автор неизвестен")+' · '+escText(safeDate(song.createdAt))+'</small></span><span>'+escText(song.artist||"")+'</span></label>'
+          ).join(""):'<div class="pro-empty">Очередь пуста</div>')+
+        '</div>'+
+        '<div class="pro-toolbar"><button class="pill sm" data-bulk-action="approved">✅ Одобрить выбранные</button><button class="pill sm" data-bulk-action="rejected">⛔ Отклонить выбранные</button></div>';
+      $("proBulkSearch").oninput=()=>{
+        const query=$("proBulkSearch").value.trim().toLowerCase();
+        document.querySelectorAll("#proBulkList label").forEach(label=>{
+          label.hidden=query&&!label.textContent.toLowerCase().includes(query);
+        });
+      };
+      $("proBulkAll").onclick=()=>{
+        const visible=[...document.querySelectorAll("#proBulkList label")].filter(label=>!label.hidden);
+        const all=visible.every(label=>label.querySelector("input").checked);
+        visible.forEach(label=>label.querySelector("input").checked=!all);
+      };
+    }catch(error){
+      box.innerHTML='<div class="pro-empty">'+escText(error.code||error.message)+'</div>';
+    }
+  }
+
+  async function loadAudit(){
+    const box=$("mp-audit");
+    if(!box||!db||!isMod)return;
+    box.innerHTML='<div class="pro-empty">Загружаем журнал…</div>';
+    try{
+      const snapshot=await db.collection("modlog").orderBy("at","desc").limit(150).get();
+      const logs=snapshot.docs.map(doc=>({id:doc.id,...doc.data()}));
+      box.innerHTML=logs.length?logs.map(log=>
+        '<div class="pro-log"><b>'+escText(log.byName||"Модератор")+'</b> — '+escText(log.action||"действие")+
+        (log.target?" <span>("+escText(log.target)+")</span>":"")+
+        (log.note?'<br><span>'+escText(log.note)+'</span>':"")+
+        '<br><time style="font-size:10px;color:var(--dim)">'+escText(safeDate(log.at))+'</time></div>'
+      ).join(""):'<div class="pro-empty">Журнал пока пуст</div>';
+    }catch(error){
+      box.innerHTML='<div class="pro-empty">'+escText(error.code||error.message)+'</div>';
+    }
+  }
+
+  async function loadNotes(){
+    const box=$("mp-notes");
+    if(!box||!db||!isMod)return;
+    box.innerHTML='<div class="pro-empty">Загружаем заметки…</div>';
+    try{
+      const snapshot=await db.collection("notes").get();
+      const notes=snapshot.docs.map(doc=>({id:doc.id,...doc.data()}));
+      box.innerHTML=
+        '<div class="pro-toolbar"><input type="text" id="proNoteUid" placeholder="UID пользователя"><button class="pill sm" id="proNoteLoad">Загрузить</button></div>'+
+        '<textarea id="proNoteText" rows="4" maxlength="1000" placeholder="Заметка для модераторов…"></textarea>'+
+        '<div class="pro-toolbar"><button class="pill sm" id="proNoteSave">💾 Сохранить заметку</button></div>'+
+        (notes.length?notes.map(note=>
+          '<div class="pro-note"><b>'+escText(note.name||note.uid)+'</b><span style="float:right;color:var(--dim);font-size:10px">'+escText(safeDate(note.updatedAt))+'</span><p>'+escText(note.text||"")+'</p></div>'
+        ).join(""):'<div class="pro-empty">Заметок пока нет</div>');
+
+      $("proNoteLoad").onclick=async()=>{
+        const uid=$("proNoteUid").value.trim();
+        if(!uid)return;
+        const doc=await db.collection("notes").doc(uid).get();
+        $("proNoteText").value=doc.exists?(doc.data().text||""):"";
+      };
+      $("proNoteSave").onclick=async()=>{
+        const uid=$("proNoteUid").value.trim();
+        const text=$("proNoteText").value.trim().slice(0,1000);
+        if(!uid||!text)return toast("Укажите UID и текст заметки");
+        const userDoc=await db.collection("users").doc(uid).get();
+        await db.collection("notes").doc(uid).set({
+          uid,
+          name:userDoc.exists?userDoc.data().name:"",
+          text,
+          updatedAt:firebase.firestore.FieldValue.serverTimestamp(),
+          updatedBy:me.uid
+        });
+        await logModAction("Изменена заметка",uid,text);
+        toast("Заметка сохранена");
+        loadNotes();
+      };
+    }catch(error){
+      box.innerHTML='<div class="pro-empty">'+escText(error.code||error.message)+'</div>';
+    }
+  }
+
+  async function logModAction(action,target,note){
+    if(!db||!isMod)return;
+    try{
+      await db.collection("modlog").add({
+        action:String(action).slice(0,40),
+        by:me.uid,
+        byName:meName||"Модератор",
+        target:String(target||""),
+        note:String(note||"").slice(0,300),
+        at:firebase.firestore.FieldValue.serverTimestamp()
+      });
+    }catch(error){}
+  }
+
+  async function loadTools(){
+    const box=$("mp-tools");
+    if(!box||!db||!isMod)return;
+    box.innerHTML=
+      '<div class="pro-ranking">'+
+        '<div><label>Выберите песню</label><select id="proRankSong"><option value="">Выберите…</option></select></div>'+
+        '<div class="pro-toolbar"><button class="pill sm" data-rank="day">⭐ Песня дня</button><button class="pill sm" data-rank="week">📅 Песня недели</button><button class="pill sm" data-rank="month">🗓 Песня месяца</button><button class="pill sm" data-rank="off">Снять</button></div>'+
+      '</div>'+
+      '<div class="pro-toolbar"><button class="pill sm" id="proExport">⬇ Экспортировать базу в JSON</button><button class="pill sm" id="proExportCsv">⬇ Экспортировать песни в CSV</button></div>'+
+      '<div class="pro-empty" id="proToolsInfo">Готово</div>';
+
+    try{
+      const snapshot=await db.collection("songs").where("status","==","approved").get();
+      const songs=snapshot.docs.map(doc=>({id:doc.id,...doc.data()}));
+      $("proRankSong").innerHTML='<option value="">Выберите…</option>'+songs.map(song=>
+        '<option value="'+escText(song.id)+'">'+escText(song.title||"Без названия")+' — '+escText(song.artist||"")+'</option>'
+      ).join("");
+      window.proSongsForExport=songs;
+    }catch(error){}
+
+    $("proExport").onclick=exportAll;
+    $("proExportCsv").onclick=exportSongsCsv;
+  }
+
+  async function exportAll(){
+    if(!db||!isMod)return;
+    const status=$("proToolsInfo");
+    if(status)status.textContent="Экспортируем…";
+    try{
+      const names=["users","songs","presence","bans","reports","feedback","comments","modlog","notes"];
+      const result={};
+      for(const name of names){
+        try{
+          const snapshot=await db.collection(name).get();
+          result[name]=snapshot.docs.map(doc=>({id:doc.id,...serialize(doc.data())}));
+        }catch(error){
+          result[name]={error:error.code||error.message};
+        }
+      }
+      const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),data:result},null,2)],{type:"application/json"});
+      const link=document.createElement("a");
+      link.href=URL.createObjectURL(blob);
+      link.download="axioma-export-"+new Date().toISOString().slice(0,10)+".json";
+      link.click();
+      setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+      if(status)status.textContent="Экспорт готов";
+    }catch(error){
+      if(status)status.textContent=error.code||error.message;
+    }
+  }
+
+  function serialize(value){
+    if(value&&typeof value.toDate==="function")return value.toDate().toISOString();
+    if(Array.isArray(value))return value.map(serialize);
+    if(value&&typeof value==="object"){
+      const result={};
+      Object.entries(value).forEach(([key,item])=>result[key]=serialize(item));
+      return result;
+    }
+    return value;
+  }
+
+  function exportSongsCsv(){
+    const songs=window.proSongsForExport||[];
+    const escapeCsv    const escapeCsv=value=>'"'+String(value==null?"":value).replace(/"/g,'""')+'"';
+    const headers=["ID","Название","Автор","Исполнитель","Автор аккаунта","Статус","Создано","Прослушивания"];
+    const rows=songs.map(song=>{
+      const stats=ST&&ST.get?song.id:"";
+      const playCount=stats&&ST.get(song.id)?(ST.get(song.id).plays||0):0;
+      return [
+        song.id,
+        song.title||"",
+        song.artist||"",
+        song.authorName||"",
+        song.status||"",
+        safeDate(song.createdAt),
+        playCount
+      ].map(escapeCsv).join(",");
+    });
+    const csv="﻿"+[headers.map(escapeCsv).join(","),...rows].join("
+");
+    const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+    const link=document.createElement("a");
+    link.href=URL.createObjectURL(blob);
+    link.download="axioma-songs-"+new Date().toISOString().slice(0,10)+".csv";
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+    const status=$("proToolsInfo");
+    if(status)status.textContent="CSV-файл сохранён";
+  }
+
+  document.addEventListener("click",async event=>{
+    const button=event.target.closest("button");
+    if(!button)return;
+
+    /* Задать рейтинг песни */
+    if(button.dataset.rank){
+      const action=button.dataset.rank;
+      try{
+        if(action==="off"){
+          await db.collection("live").doc("main").set({
+            ranking:{day:null,week:null,month:null,updatedAt:Date.now()}
+          },{merge:true});
+          toast("Рейтинги сняты");
+        }else{
+          const id=$("proRankSong")?.value;
+          if(!id)return toast("Сначала выберите песню");
+          const song=networkSongs.find(item=>item.id===id);
+          if(!song)return toast("Песня не найдена");
+          await db.collection("live").doc("main").set({
+            ranking:{
+              [action]:{
+                id:song.id,
+                title:song.title||"",
+                artist:song.artist||"",
+                ts:Date.now()
+              },
+              updatedAt:Date.now()
+            }
+          },{merge:true});
+          await logModAction("Назначен рейтинг",song.id,song.title||"");
+          toast("Песня назначена: "+({day:"день",week:"неделя",month:"месяц"}[action]||action));
+        }
+      }catch(error){
+        toast("Не удалось изменить рейтинг: "+(error.code||error.message));
+      }
+      return;
+    }
+
+    /* Бан или разбан пользователя */
+    if(button.dataset.proBan){
+      const uid=button.dataset.proBan;
+      const user=networkUsers.find(item=>item.id===uid);
+      const existingBan=networkBans.get(uid);
+      try{
+        if(existingBan){
+          await db.collection("bans").doc(uid).delete();
+          await logModAction("Снят бан",uid,existingBan.reason||"");
+          toast("Пользователь разбанен");
+        }else{
+          const reason=prompt("Причина бана для "+(user?.name||uid)+":","Нарушение правил сообщества");
+          if(reason===null)return;
+          const cleaned=reason.trim().slice(0,300);
+          if(!cleaned)return toast("Укажите причину бана");
+          const duration=prompt(
+            "Срок бана в днях. Оставьте пустым для бессрочного бана:",
+            "7"
+          );
+          if(duration===null)return;
+          const days=Number(duration);
+          if(duration.trim()&&(!Number.isFinite(days)||days<=0||days>3650)){
+            return toast("Срок должен быть от 1 до 3650 дней");
+          }
+          const until=duration.trim()?Date.now()+days*86400000:0;
+          await db.collection("bans").doc(uid).set({
+            uid,
+            name:user?.name||"",
+            reason:cleaned,
+            until,
+            by:me.uid,
+            byName:meName||"Модератор",
+            at:firebase.firestore.FieldValue.serverTimestamp()
+          });
+          await logModAction("Выставлен бан",uid,cleaned);
+          toast("Пользователь забанен");
+        }
+        await loadNetwork();
+      }catch(error){
+        toast("Не удалось изменить бан: "+(error.code||error.message));
+      }
+      return;
+    }
+
+    /* Открыть заметку пользователя */
+    if(button.dataset.proNote){
+      const uid=button.dataset.proNote;
+      const user=networkUsers.find(item=>item.id===uid);
+      const note=networkNotes.get(uid);
+      const text=prompt(
+        "Заметка модератора для "+(user?.name||uid)+":",
+        note?.text||""
+      );
+      if(text===null)return;
+      await db.collection("notes").doc(uid).set({
+        uid,
+        name:user?.name||"",
+        text:text.trim().slice(0,1000),
+        updatedAt:firebase.firestore.FieldValue.serverTimestamp(),
+        updatedBy:me.uid
+      });
+      await logModAction("Изменена заметка",uid,text.trim().slice(0,300));
+      toast("Заметка сохранена");
+      await loadNetwork();
+      return;
+    }
+
+    /* Массовая модерация */
+    if(button.dataset.bulkAction){
+      const action=button.dataset.bulkAction;
+      if(!["approved","rejected"].includes(action))return;
+      const selected=[...document.querySelectorAll("#proBulkList input[data-bulk-id]:checked")]
+        .map(input=>input.dataset.bulkId);
+      if(!selected.length)return toast("Сначала выберите песни");
+      const confirmed=confirm(
+        action==="approved"
+          ?"Одобрить выбранные песни ("+selected.length+")?"
+          :"Отклонить выбранные песни ("+selected.length+")?"
+      );
+      if(!confirmed)return;
+      button.disabled=true;
+      try{
+        const batch=db.batch();
+        selected.forEach(id=>{
+          batch.update(db.collection("songs").doc(id),{
+            status:action,
+            reviewedBy:me.uid,
+            reviewedAt:firebase.firestore.FieldValue.serverTimestamp()
+          });
+        });
+        await batch.commit();
+        await logModAction(
+          action==="approved"?"Массовое одобрение":"Массовое отклонение",
+          selected.join(","),
+          "Песен: "+selected.length
+        );
+        toast(action==="approved"?"Песни одобрены":"Заявки отклонены");
+        await loadBulk();
+      }catch(error){
+        toast("Не удалось выполнить действие: "+(error.code||error.message));
+      }finally{
+        button.disabled=false;
+      }
+    }
+  });
+
+  /* ================= Рейтинги для пользователей ================= */
+  const rankBanner=$("liveBn");
+  function paintRankings(data){
+    if(!rankBanner||!data||!data.ranking)return;
+    const ranking=data.ranking;
+    const entries=[
+      ["day","⭐ Песня дня"],
+      ["week","📅 Песня недели"],
+      ["month","🗓 Песня месяца"]
+    ];
+    let html=entries.map(([key,label])=>{
+      const item=ranking[key];
+      if(!item||!item.id)return "";
+      return '<div class="lbn event" style="border-color:rgba(255,205,107,.38)">'+
+        '<i>🏆</i><span><b>'+label+'</b> · '+escText(item.title||"Без названия")+
+        (item.artist?" — "+escText(item.artist):"")+
+        '</span><button data-rank-play="'+escText(item.id)+'">▶</button>'+
+        '<button data-rank-hide="'+escText(key)+'-'+escText(item.id)+'">✕</button></div>';
+    }).join("");
+    const existing=rankBanner.querySelectorAll(".rank-item");
+    existing.forEach(item=>item.remove());
+    if(html){
+      const container=document.createElement("div");
+      container.className="rank-item";
+      container.innerHTML=html;
+      rankBanner.appendChild(container);
+    }
+  }
+
+  if(typeof db!=="undefined"&&db){
+    db.collection("live").doc("main").onSnapshot(snapshot=>{
+      if(snapshot.exists)paintRankings(snapshot.data());
+    },()=>{});
+  }
+
+  document.addEventListener("click",event=>{
+    const play=event.target.closest("[data-rank-play]");
+    const hide=event.target.closest("[data-rank-hide]");
+    if(play){
+      event.stopPropagation();
+      const index=tracks.findIndex(track=>track.id===play.dataset.rankPlay);
+      if(index>=0)load(index,true);
+      else toast("Песня ещё загружается — попробуйте через секунду");
+    }
+    if(hide){
+      event.stopPropagation();
+      const key=hide.dataset.rankHide.split("-")[0];
+      try{
+        localStorage.setItem("axioma-rank-hidden:"+hide.dataset.rankHide,"1");
+        const item=hide.closest(".lbn");
+        if(item)item.remove();
+      }catch(error){}
+    }
+  });
+
+  /* ================= Обновление рейтингов и сети ================= */
+  if(typeof db!=="undefined"&&db){
+    setInterval(()=>{
+      const panel=$("mpM");
+      if(panel&&!panel.hidden&&isMod&&$("mp-network")?.classList.contains("on")){
+        loadNetwork();
+      }
+    },15000);
+  }
+
+  /* ================= Уведомления при авторизации ================= */
+  if(typeof auth!=="undefined"&&auth){
+    auth.onAuthStateChanged(user=>{
+      if(user){
+        setTimeout(setupNotifications,800);
+      }else{
+        if(notificationUnsub){
+          notificationUnsub();
+          notificationUnsub=null;
+        }
+        unreadNotifications=0;
+        const badge=$("notBell")?.querySelector("em");
+        if(badge)badge.style.display="none";
+      }
+    });
+  }
+
+  /* ================= Проверка бана текущего пользователя ================= */
+  async function checkCurrentBan(){
+    if(!me||!db)return;
+    try{
+      const snapshot=await db.collection("bans").doc(me.uid).get();
+      if(!snapshot.exists)return;
+      const ban=snapshot.data();
+      const active=!ban.until||Number(ban.until)>Date.now();
+      if(!active){
+        await db.collection("bans").doc(me.uid).delete();
+        return;
+      }
+      document.body.classList.add("is-banned");
+      const until=ban.until
+        ?new Date(Number(ban.until)).toLocaleString("ru-RU")
+        :"бессрочно";
+      const notice=document.createElement("div");
+      notice.id="banNotice";
+      notice.style.cssText=
+        "position:fixed;inset:0;z-index:100000;display:grid;place-items:center;"+
+        "padding:20px;background:rgba(0,0,0,.78);backdrop-filter:blur(10px)";
+      notice.innerHTML=
+        '<div class="mc" style="max-width:460px;text-align:center;border-color:#a94356">'+
+          '<div style="font-size:54px">🚫</div>'+
+          '<h3>Аккаунт заблокирован</h3>'+
+          '<p class="mh">Причина: '+escText(ban.reason||"Нарушение правил сообщества")+'</p>'+
+          '<p class="mh">До: '+escText(until)+'</p>'+
+          '<p class="mh">Если считаете ошибку обратитесь к модератору.</p>'+
+          '<div class="mb" style="justify-content:center"><button class="pill" id="banReload">Обновить страницу</button></div>'+
+        '</div>';
+      document.body.appendChild(notice);
+      $("banReload").onclick=()=>location.reload();
+    }catch(error){
+      console.warn("Ban check failed",error);
+    }
+  }
+
+  if(typeof auth!=="undefined"&&auth){
+    auth.onAuthStateChanged(user=>{
+      if(user)setTimeout(checkCurrentBan,1000);
+    });
+  }
+
+  /* ================= Запрет загрузки и комментариев для забаненных ================= */
+  const originalUploadHandler=document.getElementById("upGo")?.onclick;
+  if(originalUploadHandler){
+    document.getElementById("upGo").onclick=async event=>{
+      try{
+        if(me&&db){
+          const banSnapshot=await db.collection("bans").doc(me.uid).get();
+          if(banSnapshot.exists){
+            const ban=banSnapshot.data();
+            if(!ban.until||Number(ban.until)>Date.now()){
+              event.preventDefault();
+              toast("Загрузка песен недоступна из-за бана");
+              return;
+            }
+          }
+        }
+      }catch(error){}
+      originalUploadHandler(event);
+    };
+  }
+
+  /* ================= Обновление информации об устройстве в профиле ================= */
+  const originalPaintAv=paintAv;
+  paintAv=function(){
+    originalPaintAv();
+    const avatar=$("avBtn");
+    if(avatar){
+      avatar.title=device.label+" · "+device.os+" · "+device.browser+" · "+device.viewport;
+    }
+  };
+  paintAv();
+
+  /* ================= Инициализация ================= */
+  applyThemes();
+  if(typeof tracks!=="undefined")render();
+})();
+</script>
+<!-- AXIOMA_PRO_JS_END -->
+
 </body>
 </html>
