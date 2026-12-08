@@ -1530,6 +1530,21 @@ document.addEventListener("click",async e=>{
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <!-- NY-THEME:START -->
 <!-- ================= Axioma skins + snow (additive, self-contained) =================
      Three skins cycled from the header button:
@@ -2344,6 +2359,10 @@ body.skin-light #nyLoading{background:#f4f6fd}/* ---------- Моя волна --
 .ny-wave.picked{animation:nyWavePick .5s cubic-bezier(.2,.8,.2,1)}
 @keyframes nyWavePick{0%{filter:brightness(1)}40%{filter:brightness(1.35)}100%{filter:brightness(1)}}
 
+/* ---------- плавные переходы между вкладками ---------- */
+.ny-enter{animation:nyTabIn .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes nyTabIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
 /* ---------- lyrics auto-follow ---------- */
 #nyLyAuto{display:inline-flex;align-items:center;gap:8px}
 #nyLyAuto i{font-style:normal;width:8px;height:8px;border-radius:50%;background:var(--dim);transition:background .2s}
@@ -2381,22 +2400,26 @@ body.mini #nyMiku,body.mini #nyMikuBub,body.mini .ny-heart{display:none}
 
   /* ================= companion ================= */
 
-  var COMP_KEY = 'axioma-companion';
-  var companion = 'miku';
+  // Компаньон по умолчанию — штатный Бумчик. Мику включается только тогда,
+  // когда игрок сам выбрал её в настройках (выбор запоминается).
+  var COMP_KEY = 'axioma-comp2';
+  var companion = 'bumchik';
   try {
     var stored = localStorage.getItem(COMP_KEY);
     if (stored === 'miku' || stored === 'bumchik' || stored === 'none') companion = stored;
-    else if (localStorage.getItem('axioma-miku') === 'off') companion = 'none';
   } catch (e) {}
   var syncing = false;
   var lastApply = 0;
 
-  function applyCompanion(announce) {
+  function applyCompanion(announce, persist) {
     syncing = true;
     lastApply = Date.now();
     body.classList.toggle('nopet', companion !== 'bumchik');
     syncing = false;
-    try { localStorage.setItem(COMP_KEY, companion); } catch (e) {}
+    window.__axiomaCompanion = companion;
+    if (persist) {
+      try { localStorage.setItem(COMP_KEY, companion); } catch (e) {}
+    }
     applyMiku();
     paintSettings();
     if (announce && companion === 'miku') {
@@ -2407,7 +2430,7 @@ body.mini #nyMiku,body.mini #nyMikuBub,body.mini .ny-heart{display:none}
 
   function cycleCompanion() {
     companion = companion === 'miku' ? 'bumchik' : companion === 'bumchik' ? 'none' : 'miku';
-    applyCompanion(true);
+    applyCompanion(true, true);
   }
 
   /* ================= settings panel ================= */
@@ -2447,12 +2470,12 @@ body.mini #nyMiku,body.mini #nyMikuBub,body.mini .ny-heart{display:none}
         if (!b) return;
         e.preventDefault();
         e.stopPropagation();
-        if (b.dataset.comp) { companion = b.dataset.comp; applyCompanion(true); }
+        if (b.dataset.comp) { companion = b.dataset.comp; applyCompanion(true, true); }
         else if (b.dataset.skin) { if (window.__axiomaSkin) window.__axiomaSkin.set(b.dataset.skin); paintSettings(); }
         else if (b.id === 'nyFsTile') toggleFs();
         else if (b.id === 'nyTestMiku') {
           companion = 'miku';
-          applyCompanion(false);
+          applyCompanion(false, true);
           ensureMiku();
           setMood('wow', 2500);
           say('привет! я тут', 3200);
@@ -2482,7 +2505,7 @@ body.mini #nyMiku,body.mini #nyMikuBub,body.mini .ny-heart{display:none}
       if (pb) pb.textContent = pinned ? '📌 Отпустить — вернуть к курсору (N)' : '📌 Закрепить на месте (клавиша N)';
       var d = document.getElementById('nyDiag');
       if (d) {
-        d.textContent = 'Axioma 1.2.0 · Мику: ' + (companion === 'miku' ? 'включена' : companion === 'bumchik' ? 'Бумчик' : 'выкл') +
+        d.textContent = 'Axioma 1.3.0 · Мику: ' + (companion === 'miku' ? 'включена' : companion === 'bumchik' ? 'Бумчик' : 'выкл') +
           ' · поз: ' + DIAG.sprites + ' · закреплена: ' + (pinned ? 'да' : 'нет') +
           (DIAG.err ? ' · ошибка: ' + DIAG.err : '');
       }
@@ -2840,6 +2863,26 @@ body.mini #nyMiku,body.mini #nyMikuBub,body.mini .ny-heart{display:none}
 
   /* ================= lifecycle ================= */
 
+  /* ================= плавные переходы между вкладками ================= */
+
+  function replayEnter(node) {
+    if (!node) return;
+    node.classList.remove('ny-enter');
+    void node.offsetWidth;
+    node.classList.add('ny-enter');
+    setTimeout(function () { if (node) node.classList.remove('ny-enter'); }, 400);
+  }
+
+  document.addEventListener('click', function (e) {
+    try {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var chip = t.closest('.chips .chip');
+      if (!chip || chip.id === 'nyMore') return;
+      replayEnter(document.getElementById('grid'));
+      replayEnter(document.querySelector('.lib .list'));
+    } catch (err) {}
+  });
   initLoading();
   buildWaveUi();  /* ================= boot loader ================= */
 
@@ -2876,7 +2919,7 @@ body.mini #nyMiku,body.mini #nyMikuBub,body.mini .ny-heart{display:none}
   }
 
   buildSettings();
-  applyCompanion(false);
+  applyCompanion(false, false);
   setInterval(function () { buildWaveUi(); buildSettings(); addLyricsToggle(); }, 2000);
   setInterval(moodTick, 1300);
 
@@ -2915,7 +2958,7 @@ body.mini #nyMiku,body.mini #nyMikuBub,body.mini .ny-heart{display:none}
         if (Date.now() - lastApply < 500) { hadNoPet = noPet; return; }
         hadNoPet = noPet;
         companion = noPet ? (companion === 'miku' ? 'miku' : 'none') : 'bumchik';
-        applyCompanion(false);
+        applyCompanion(false, false);
       }).observe(body, { attributes: true, attributeFilter: ['class'] });
     }
   } catch (e) {}
